@@ -1,0 +1,247 @@
+\section{Application to ERA5 daily temperature}\label{sec:era5}
+
+\subsection{Data}\label{sec:data}
+We use ERA5 reanalysis data \citep{hersbach2020} on the regular $0.25^\circ$ output grid (the ERA5 model itself has a horizontal resolution of about 31\,km, which matters when interpreting small-scale dependence in $\mathcal{B}_2$). The \emph{study region} is part of central Europe ($5$--$25^\circ$E, $42$--$55^\circ$N; $81\times53=4293$ nodes). Because the reflecting boundary is an approximation at the true edge of the region and, in a preliminary analysis, nodes near the edge had the worst calibration, the model is fitted on a \emph{buffered lattice}, $2$--$28.75^\circ$E and $38.25$--$58.75^\circ$N ($m_1\times m_2=108\times83$, $N=8964$; the western buffer is 12 nodes wide and the others 15). All forecast scores are computed only on the 4293 study-region nodes (Fig.~\ref{fig:spatial_temp}). The buffer resembles the domain embedding of \citet[Sect.~3.2]{Sigrist2015} but serves to reduce the non-stationary variance of low-frequency modes near the boundary (Section~\ref{sec:forecast24}); reflecting and periodic boundaries with the same buffer are not compared. Daily means of hourly values from the ERA5 single-levels data set \citep{hersbach2018era5} are available for 2019--2025 (2557 days, about 22.9 million node-days per variable); 2019--2023 ($T=1826$ days, about 16.4 million node-days) are used for fitting and 2024 (366 days) and 2025 (365 days) are held out (2024 was also used in choosing some model components; Section~\ref{sec:forecast25}). Data retrieval and the treatment of accumulated variables are described in Section~S1 of the Supplementary Material.
+
+The response is 2\,m air temperature ($^\circ$C). The time-varying covariates are dew-point temperature, mean sea-level pressure, 10\,m wind speed, total cloud cover, surface solar radiation downwards, total precipitation, volumetric soil water in the top layer and snow depth; elevation and the land--sea mask are absorbed by the mode means (Section~\ref{sec:mean}). Skin temperature was excluded to avoid information leakage, and surface pressure because of its near-collinearity with elevation (Section~S1); the largest remaining variance inflation factor is $3.8$. Dew point is concurrent with temperature and highly correlated with it ($r=0.92$), so its coefficient is a contemporaneous association, not a causal effect. Covariates are standardised with the training-period means and standard deviations on the buffered lattice, so each coefficient is in $^\circ$C per standard deviation. Figures~\ref{fig:spatial_temp} and~\ref{fig:temporal_temp} show the latitudinal gradient, the cold Alpine region (about $6$--$14^\circ$E, $45$--$48^\circ$N) and a strong seasonal cycle: node means range from about $-0.2$ to $19.5^\circ$C and the daily spatial mean from about $-5.9$ to $25.2^\circ$C.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\textwidth]{Fig01_mean_temperature_2019_2023}
+\caption{Mean daily 2\,m temperature at each node of the buffered lattice, 2019--2023 ($^\circ$C). The dashed rectangle is the study region, on which all forecast scores are computed.}\label{fig:spatial_temp}
+\end{figure}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.85\textwidth]{Fig02_daily_spatial_mean_2019_2024}
+\caption{Daily spatial mean temperature over the study region, 2019--2024. The grey band is the mean $\pm$ one spatial standard deviation (not a confidence band). The dashed line marks the start of the first test year (2024).}\label{fig:temporal_temp}
+\end{figure}
+
+\subsection{Models and evaluation design}\label{sec:design}
+All models share the structure of Section~\ref{sec:model}: the spline seasonal trend, a separate mean for each mode in $\mathcal{B}_1$ and $\mathcal{B}_2$, and $\sigma_e^2=0$. We fitted a $3\times2$ design: three mean models, namely (1) \emph{common coefficients} (one coefficient vector for all bands, within estimator), (2) \emph{band coefficients, two-stage} (separate within estimators in each of the seven bands) and (3) \emph{band coefficients, one-stage} (estimated jointly with STAR; Section~\ref{sec:twoways}), crossed with two dependence structures, \emph{site AR(1)} (8964 independent node-wise AR(1) series with their own coefficients and variances) and \emph{STAR} (maximum likelihood given the estimated mean; in the one-stage model, the joint estimate). The main model is (2) with STAR.
+
+The evaluation consists of one-step forecasts for each day of 2024 (Section~\ref{sec:forecast}), with parameters estimated on 2019--2023 and not refitted; 2025 is a second test year (Section~\ref{sec:forecast25}). The criteria are the mean CRPS and root mean squared error (RMSE) over all study-region node-days and the coverage of 90\% predictive intervals. Models are compared with the Diebold--Mariano test \citep{Diebold1995} on the daily series of differences in mean CRPS, with a heteroskedasticity and autocorrelation consistent variance \citep{Newey1987} (Bartlett weights, bandwidth $L=7$, 30 and 90 days), the small-sample correction of \citet{Harvey1997} and a Holm correction \citep{Holm1979} over the seven comparisons for each bandwidth. The independent unit is the day, so spatial correlation of errors is accounted for. Because the loss differences have persistent temporal dependence (including seasonality), tests with 366 test days have actual size above nominal; we also report circular block bootstrap $p$-values (30-day blocks, 19\,999 replicates) as a check of the normal approximation, not as a size correction (Section~S6), and regard a result as established only if it is significant at all three bandwidths. The $p$-values are conditional on the fitted models and test period.
+
+\subsection{Scale-dependent coefficients and the two estimators}\label{sec:coef}
+Figure~\ref{fig:coef} shows the coefficients of the eight meteorological covariates in the seven bands for the two estimators of Section~\ref{sec:twoways}; numerical values are in Table~S2 of the Supplementary Material.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{Fig07_coef_by_scale}
+\caption{Coefficients of the meteorological covariates ($^\circ$C per standard deviation) by spectral band. Horizontal axis: constant mode (daily domain mean), $\mathcal{B}_1$ ($w<0.05$) and the five sub-bands of $\mathcal{B}_2$ with their grid-frequency range $w$; see Section~S1 of the Supplementary Material for approximate wavelengths in grid steps. Filled points and bars: two-stage estimate (main model) $\pm$ two Driscoll--Kraay standard errors ($L=30$ days); open circles: one-stage estimate. The vertical dashed line separates $\mathcal{B}_0$ and $\mathcal{B}_1$ from the sub-bands of $\mathcal{B}_2$.}\label{fig:coef}
+\end{figure}
+
+The coefficients depend strongly on scale, also within $\mathcal{B}_2$. The two-stage dew-point coefficient is $6.13$ for the daily domain mean and $5.60$ for large-scale patterns and falls from $2.08$ to $0.46$ across the sub-bands of $\mathcal{B}_2$. The coefficient of mean sea-level pressure is practically zero in the constant mode ($0.01$) and small in $\mathcal{B}_1$ ($-0.10$) but becomes monotonically more negative across the sub-bands, from $-3.15$ to $-7.66$; that of solar radiation goes from $2.49$ and $1.94$ in $\mathcal{B}_0$ and $\mathcal{B}_1$ to $-2.00$ in the roughest sub-band, changing sign. The coefficient of a coarse band (such as $-4.04$ for mean sea-level pressure on all of $\mathcal{B}_2$ in the three-band analysis) is thus a weighted average of effects that differ by a factor of up to $2.4$ and, for solar radiation, in sign. Possible physical explanations (pressure reduction over high terrain, small-scale terrain and cloud patterns) are not tested here. The coefficients also depend on the estimator, especially in $\mathcal{B}_0$ and $\mathcal{B}_1$ (e.g.\ dew point in $\mathcal{B}_1$: $5.60$ versus $3.48$).
+
+\paragraph{Coefficient uncertainty} We compared the ordinary (independence) standard error of the within estimator with the Driscoll--Kraay standard error \citep{Driscoll1998}, which sums the daily score $\boldsymbol{s}_t=\sum_{j\in\mathcal{B}_b}\tilde{\boldsymbol{x}}^\ast_{t,j}\tilde r_{t,j}$ (after removing the time mean of each mode) over the modes of the band, so that spatial correlation within a day is accounted for, and estimates its long-run variance with Bartlett weights and bandwidth $L$. The Driscoll--Kraay estimator has limited accuracy for $T=1826$ and large $L$; we treat it as a robust benchmark rather than the truth.
+
+\begin{table}[!ht]
+\centering
+\caption{Ratio of the ordinary (independence) standard error to the Driscoll--Kraay standard error ($L=30$ days): median and range over the coefficients of each band; and median growth of the Driscoll--Kraay standard error from bandwidth 7 to 120 days.}\label{tab:se}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+Band & Modes & Coefficients & Ordinary / Driscoll--Kraay & $L=120$ vs $L=7$\\
+\midrule
+$\mathcal{B}_0$ & 1 & 16 & $0.52\ (0.44,\,0.73)$ & $1.14$\\
+$\mathcal{B}_1$ & 41 & 29 & $0.29\ (0.13,\,0.47)$ & $1.19$\\
+$\mathcal{B}_{2,1}$ & 69 & 29 & $0.28\ (0.067,\,0.54)$ & $1.27$\\
+$\mathcal{B}_{2,2}$ & 186 & 29 & $0.17\ (0.037,\,0.47)$ & $1.16$\\
+$\mathcal{B}_{2,3}$ & 540 & 29 & $0.11\ (0.021,\,0.44)$ & $1.17$\\
+$\mathcal{B}_{2,4}$ & 1864 & 29 & $0.071\ (0.011,\,0.36)$ & $1.18$\\
+$\mathcal{B}_{2,5}$ & 6263 & 29 & $0.046\ (0.0066,\,0.31)$ & $1.11$\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+The ordinary standard error understates uncertainty increasingly at smaller scales (Table~\ref{tab:se}; in the median from about a factor of 2 in the constant mode to about 22 in the smallest sub-band; for dew point in $\mathcal{B}_{2,5}$, $0.0017$ versus $0.25$). For the three-band one-stage model the median ratio of posterior standard deviation to Driscoll--Kraay standard error was $0.92$ in the constant mode, $0.70$ in $\mathcal{B}_1$ and $0.059$ in all of $\mathcal{B}_2$, so the one-stage posterior intervals are not reliable at small scales. The growth of the Driscoll--Kraay standard error with bandwidth (11 to 27\% from 7 to 120 days) indicates temporal dependence of the scores beyond one week.
+
+\paragraph{Source of the difference between the two estimators} For 51 of the 190 coefficients the one-stage and two-stage estimates differ by more than two Driscoll--Kraay standard errors (11 of 16 in $\mathcal{B}_0$, 13 of 29 in $\mathcal{B}_1$ and 27 of 145 in the sub-bands, where about 7 would be expected from sampling error alone), so the model is misspecified in some respect (the idea of the Hausman test). The exact likelihood allows the two ingredients of the one-stage estimator, $1/q_j$ weighting and quasi-differencing, to be separated: with the $\phi_j$ and $q_j$ of the main model we constructed four band estimators (equally weighted within, within with $1/q_j$ weights, QD1, and quasi-differenced with $1/q_j$ weights, which with the one-stage STAR parameters reproduces the one-stage estimate to within $0.06$). Table~\ref{tab:origin} gives each band's contribution to the in-sample one-step mean squared error, which by Parseval's identity equals the node-space mean squared error. (1) Quasi-differencing alone improves the fit in all bands (in total from $1.038$ to $0.978$) and is not the source of the weakness of the one-stage model. (2) The in-sample deficit of the one-stage model ($1.093$ versus $1.038$) comes entirely from $\mathcal{B}_1$, where the combination of $1/q_j$ weighting and quasi-differencing raises the mean squared error from $0.639$ to $0.754$, whereas each alone lowers it relative to the two-stage estimate ($0.691$); in the sub-bands the four estimators are within 2\% of each other. In the three-band analysis all of $\mathcal{B}_2$ also contributed ($0.298$ versus $0.276$), and this disappeared after splitting it. Within $\mathcal{B}_1$, $q_j$ varies by a factor of about 110; if $\mathcal{B}_1$ is also split into two sub-bands (6 and 35 modes; diagnostic only), the one-stage estimator no longer has a deficit ($0.944$ versus $0.974$). The deficit thus arises from $1/q_j$ weighting \emph{combined with} within-band coefficient heterogeneity. (3) Quasi-differencing changes the coefficients: in $\mathcal{B}_0$ and the sub-bands the one-stage/two-stage difference is mostly reproduced by QD1 (in the median, 69 to 108\% of differences larger than two standard errors), whereas in $\mathcal{B}_1$ weighting contributes more (58\% versus 28\%); the coefficient that explains day-to-day changes differs from that of slow level changes, which by (1) does not harm the one-step fit.
+
+Splitting $\mathcal{B}_1$ also reduces the in-sample mean squared error of the two-stage estimate from $1.038$ to $0.974$. We did not adopt it in the main model, because it was found after seeing the 2024 results and its larger-scale sub-band has only 6 modes for 29 coefficients; its out-of-sample evaluation on 2025 is in Section~\ref{sec:forecast25}.
+
+\begin{table}[!ht]
+\centering
+\caption{Contribution of each band to the in-sample one-step forecast mean squared error (unweighted; data 2019--2023 on the full lattice; $\phi_j$ of the main model) for four band estimators of the coefficients. The first column is the two-stage estimate (main model) and the last, up to differences in STAR parameters, the one-stage estimate. The last two rows of totals are for the three-band analysis and for $\mathcal{B}_1$ split into two sub-bands (diagnostic). Bottom row: number of coefficients (of 190) differing from the two-stage estimate by more than two Driscoll--Kraay standard errors.}\label{tab:origin}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+Band & Level, equal weights & Level, $1/q_j$ & Quasi-diff., equal (QD1) & Quasi-diff., $1/q_j$\\
+\midrule
+$\mathcal{B}_0$ & $0.0767$ & $0.0767$ & $0.0707$ & $0.0707$\\
+$\mathcal{B}_1$ & $0.6910$ & $0.6702$ & $0.6393$ & $0.7538$\\
+$\mathcal{B}_{2,1}$ & $0.1154$ & $0.1158$ & $0.1141$ & $0.1148$\\
+$\mathcal{B}_{2,2}$ & $0.0772$ & $0.0773$ & $0.0767$ & $0.0769$\\
+$\mathcal{B}_{2,3}$ & $0.0461$ & $0.0461$ & $0.0458$ & $0.0459$\\
+$\mathcal{B}_{2,4}$ & $0.0247$ & $0.0248$ & $0.0244$ & $0.0244$\\
+$\mathcal{B}_{2,5}$ & $0.0068$ & $0.0068$ & $0.0067$ & $0.0067$\\
+\midrule
+Total (seven bands) & $1.0379$ & $1.0176$ & $\mathbf{0.9777}$ & $1.0933$\\
+Total (three bands) & $1.0429$ & $1.0596$ & $\mathbf{0.9852}$ & $1.1249$\\
+Total ($\mathcal{B}_1$ split in two) & $0.9745$ & $0.9664$ & $\mathbf{0.9333}$ & $0.9443$\\
+\midrule
+Differ from two-stage & -- & 25 & 47 & 49\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Feedback and exogeneity} Adding next-day covariate values to the within regression of each band (three-band analysis) rejects strict exogeneity \citep[Sect.~10.7.1, p.~285]{Wooldridge2002} in all bands and at all bandwidths, but the effect size is moderate and negligible at small scales: the next-day values account for 6.8\%, 4.4\% and 1.1\% of the within residual sum of squares in $\mathcal{B}_0$, $\mathcal{B}_1$ and $\mathcal{B}_2$ (Section~S2 of the Supplementary Material). Physical feedback and the 00--23 UTC daily averaging are plausible mechanisms. As argued in Section~\ref{sec:twoways}, the test does not favour either estimator; its message is that none of the coefficients in Fig.~\ref{fig:coef} is a causal effect.
+
+\subsection{Posterior inference for the dependence parameters}\label{sec:post}
+For the main model the mode means are integrated out under a flat prior. Fixing them at their time means instead biases the autoregressive coefficient downwards by $O(1/T)$; with $N=8964$ modes this bias is large relative to the conditional posterior intervals (seven-band main model: $\psi_{001}$ from $0.6208$ to $0.6196$, five conditional posterior standard deviations; three-band analysis: $0.6680$ to $0.6667$, about six), although it is only about half a standard deviation once coefficient uncertainty is included and is negligible for forecasting. Four chains of 100\,000 iterations (half burn-in) ran in about 6 minutes on two cores (maximum split $\hat R$ \citep{Gelman2013} $1.001$, minimum effective sample size 6958). Maximum likelihood from 20 dispersed starting points and four chains started 100 posterior standard deviations from the mode found no second mode (minimum effective sample size 7604; Section~S4 of the Supplementary Material); this is evidence, not a proof of unimodality. The third column of Table~\ref{tab:star_params} adds first-stage coefficient uncertainty by the procedure of Section~\ref{sec:twoways}; the uncertainty of the STAR parameters is dominated by the first stage. The one-stage model (diagnostic; three-band analysis) was sampled with four chains of 20\,000 iterations started near the maximum likelihood estimate (maximum $\hat R$ $1.010$, minimum effective sample size 1309; Section~S4).
+
+\begin{table}[!ht]
+\centering
+\caption{Posterior median and 95\% credible interval of the dependence parameters ($108\times83$ lattice, 2019--2023, four chains). Main model: STAR on the residuals of the seven-band two-stage estimate, integrating over the mode means and conditional on the coefficients; next column: the same model with the uncertainty of the coefficients added (median and 2.5\% and 97.5\% quantiles of the combined distribution; 200 draws with Driscoll--Kraay covariance, $L=30$; Section~\ref{sec:post}; the median differs slightly from that of the conditional posterior because the refitted estimates are not centred on the conditional estimate). The one-stage model (diagnostic) is in Table~S3 of the Supplementary Material.}\label{tab:star_params}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcc}
+\toprule
+Parameter & Main model & Main, coef.\ uncertainty added\\
+\midrule
+$\psi_{100}$ (north--south, $\boldsymbol{\Lambda}$) & $-0.4549\ (-0.4550,\,-0.4548)$ & $-0.4549\ (-0.4559,\,-0.4539)$\\
+$\psi_{010}$ (east--west, $\boldsymbol{\Lambda}$) & $-0.4875\ (-0.4875,\,-0.4874)$ & $-0.4875\ (-0.4876,\,-0.4873)$\\
+$\psi_{110}$ (diagonal, $\boldsymbol{\Lambda}$) & $0.2212\ (0.2211,\,0.2212)$ & $0.2212\ (0.2207,\,0.2217)$\\
+$\psi_{001}$ (autoregressive) & $0.6208\ (0.6203,\,0.6212)$ & $0.6213\ (0.6165,\,0.6243)$\\
+$\psi_{101}$ (north--south, $\boldsymbol{\Phi}$) & $0.0172\ (0.0169,\,0.0175)$ & $0.0172\ (0.0164,\,0.0180)$\\
+$\psi_{011}$ (east--west, $\boldsymbol{\Phi}$) & $0.0073\ (0.0070,\,0.0077)$ & $0.0074\ (0.0066,\,0.0082)$\\
+$\psi_{111}$ (diagonal, $\boldsymbol{\Phi}$) & $-0.0048\ (-0.0050,\,-0.0045)$ & $-0.0047\ (-0.0053,\,-0.0042)$\\
+$\phi_0$ (constant mode) & $0.673\ (0.639,\,0.707)$ & $0.683\ (0.642,\,0.724)$\\
+$\sigma_q^2$ & $0.00976\ (0.00975,\,0.00977)$ & $0.00978\ (0.00972,\,0.00996)$\\
+$\kappa_1$ & $5.50\ (5.45,\,5.56)$ & $5.48\ (5.35,\,5.62)$\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+First, $\psi_{110}\approx\psi_{100}\psi_{010}$ (also in the one-stage model) (main model: $0.2212$ versus $0.2217$), so the innovation precision is nearly separable, $\boldsymbol{\Lambda}\approx(\boldsymbol{I}+\psi_{010}\boldsymbol{S}_{m_1})\otimes(\boldsymbol{I}+\psi_{100}\boldsymbol{S}_{m_2})$. This is not an independent finding: the intrinsic constraint $\lambda_{00}=0$ implies $4(\psi_{110}-\psi_{100}\psi_{010})=-(1+2\psi_{100})(1+2\psi_{010})$, and both factors are small ($1+2\psi_{010}=0.025$ east--west and $1+2\psi_{100}=0.090$ north--south). The smaller east--west factor indicates stronger dependence in that direction, consistent with (but not proof of a link to) the shorter east--west node spacing (factor $\cos\varphi$, about $0.52$ to $0.78$ at latitudes $58.75$ to $38.25^\circ$). Second, the neighbour coefficients of the transition matrix are very small and the autoregressive coefficient of the non-constant modes lies in $[0.553,\,0.660]$, so day-to-day persistence depends only slightly on scale. Finer coefficient splitting reduced the persistence of the residuals ($\psi_{001}$: $0.6680$ with three bands, $0.6208$ with seven), so part of the three-band persistence came from inadequate coefficients. The innovation standard deviation of the daily domain mean, $\sqrt{\sigma_q^2/(N\lambda_0)}$, is about $0.28^\circ$C (posterior median $\lambda_0=1.42\times10^{-5}$, 95\% interval $1.33$ to $1.51\times10^{-5}$). Third, $\kappa_1\approx5.5$: the 41 large-scale modes have about five and a half times the variance the nine-point stencil assigns them. The conditional intervals are very narrow and valid only under the model and given $\hat{\boldsymbol{\beta}}_b$; with coefficient uncertainty they are several times wider, but the intervals of $\psi_{101}$, $\psi_{011}$ and $\psi_{111}$ still exclude zero and $\psi_{001}$ remains far from its three-band value. Statistical significance of these small coefficients does not imply practical importance (their signs were negative in the three-band main model, $-0.0046$ and $-0.0012$ for $\psi_{011}$ and $\psi_{101}$).
+
+\paragraph{Model checks} The AR(1) assumption is not fully consistent with the data: the median lag-one autocorrelation of the one-step innovations is $0.11$ in $\mathcal{B}_0$ (with AR(2)-like behaviour), $-0.15$ in $\mathcal{B}_1$ and $-0.03$ to $-0.07$ in the sub-bands. For the assumption $\sigma_e^2=0$, the exact likelihood with $\sigma_e^2>0$ (spectral Kalman filter) has a strongly negative derivative at $\sigma_e^2=0$, so $\sigma_e^2=0$ is at least a local maximum on the boundary, and partial re-optimisation at larger $\sigma_e^2$ did not approach it. Details of both checks are in Section~S5 of the Supplementary Material.
+
+\subsection{Forecasts for 2024}\label{sec:forecast24}
+Table~\ref{tab:scores} summarises the $3\times2$ design on the study region for both test years; this section discusses 2024.
+
+\begin{table}[!ht]
+\centering
+\caption{One-step forecasts for 2024 and 2025 on the 4293 study-region nodes (conditional on concurrent covariates; parameters estimated on 2019--2023): mean CRPS, with RMSE and coverage of 90\% intervals in parentheses; CRPS and RMSE in $^\circ$C. Band coefficients in seven bands, except in the ``three bands'' row. For the three-band and QD1 rows only the 2024 CRPS of the STAR model is reported.}\label{tab:scores}\label{tab:scores25}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{2024} & \multicolumn{2}{c}{2025}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Mean model & Site AR(1) & STAR & Site AR(1) & STAR\\
+\midrule
+Common coefficients & $0.6337\ (1.160,\ 0.914)$ & $0.6290\ (1.151,\ 0.889)$ & $0.6505\ (1.188,\ 0.907)$ & $0.6450\ (1.179,\ 0.882)$\\
+Band coefficients, two-stage & $0.5563\ (1.009,\ 0.909)$ & $0.5558\ (1.006,\ 0.900)$ & $0.5611\ (1.018,\ 0.908)$ & $0.5632\ (1.020,\ 0.897)$\\
+Band coefficients, two-stage, three bands & -- & $0.5579$ & $0.5632\ (1.021,\ 0.908)$ & $0.5650\ (1.023,\ 0.896)$\\
+Band coefficients, one-stage & $0.5881\ (1.066,\ 0.905)$ & $0.5953\ (1.070,\ 0.845)$ & $0.5841\ (1.063,\ 0.911)$ & $0.5904\ (1.065,\ 0.849)$\\
+Band coefficients, QD1 & -- & $0.5547$ & -- & $0.5613\ (1.018,\ 0.878)$\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Four conclusions follow. (1) Scale-dependent coefficients contribute most: with site AR(1), two-stage band coefficients reduce the CRPS by 12.2\% relative to common coefficients ($p_{\mathrm{Holm}}=10^{-26}$, $1.5\times10^{-10}$ and $3.2\times10^{-6}$ at bandwidths 7, 30 and 90 days; bootstrap $p<10^{-4}$). (2) With the same mean, STAR and site AR(1) are equal in marginal scores (difference 0.08\%, $p=0.67$, $0.66$ and $0.61$; bootstrap $p=0.66$); with common coefficients STAR is slightly better (0.75\%, $p_{\mathrm{Holm}}=0.010$ to $0.052$; bootstrap $p=0.015$), weak evidence. (3) The one-stage model is about 7.1\% worse than the main model ($p_{\mathrm{Holm}}=1.8\times10^{-6}$, $0.002$ and $0.011$; bootstrap $p=3.5\times10^{-4}$), a weakness already present in the training data (Section~\ref{sec:coef}). In the three-band analysis the gap was 8.3\% ($0.6044$ versus $0.5579$), and splitting $\mathcal{B}_2$ into sub-bands improved the CRPS of the main model by 0.38\%. (4) The average coverage of the main model's 90\% intervals is $0.90$, but this hides spatial heterogeneity (Fig.~\ref{fig:edge}). The QD1 estimator with STAR, which minimises the in-sample criterion, did not improve out-of-sample forecasts (CRPS $0.5547$ versus $0.5558$, bootstrap $p=0.85$; Section~S6).
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.85\textwidth]{Fig06_calibration_edge}
+\caption{Spatial calibration of the one-step predictive variance. (a) Mean $z^2=(\text{forecast error}/\text{predictive standard deviation})^2$ in 2024 by index distance of the node from the boundary of the buffered lattice (1 means correct calibration; below 1 means intervals too wide); dashed: buffer-ring nodes at distances 1 to 12; solid: study-region nodes. (b) Predictive variance of the main model, $\sum_jE_{sj}^2q_j$, over the whole lattice and the contributions of the $\mathcal{B}_1$ and $\mathcal{B}_2$ modes, with the observed mean squared error on the study-region nodes.}\label{fig:edge}
+\end{figure}
+
+\paragraph{Spatial calibration} The near-nominal average coverage results from two opposite errors in space (Fig.~\ref{fig:edge}). The marginal predictive variance of STAR at node $s$ is $\sum_jE_{sj}^2q_j$. Low-frequency cosine modes have larger amplitude near the boundary, and since $\kappa_1\approx5.5$ inflates their variance, the model variance decreases from $2.29$ at boundary nodes to $1.36$ at distance 12, $1.05$ at distance 22 and $0.76$ at the centre of the lattice, almost entirely because of the 41 modes of $\mathcal{B}_1$ (Fig.~\ref{fig:edge}b). The observed mean squared error is nearly constant over the study region (about $0.91$ to $1.09$). As a result the mean $z^2$ rises from about $0.54$ at boundary nodes to 1 at a distance of about 22 and about $1.2$ deep inside the region (variance underestimated by about 17\%, intervals about 9\% too narrow), whereas for site AR(1) it lies between $0.93$ and $1.02$ everywhere; for the one-stage model the heterogeneity is stronger (up to about $1.8$). This is a structural property of the model with reflecting boundaries and high-variance large-scale modes, and the buffer does not remove it (Section~\ref{sec:forecast25}).
+
+\paragraph{Joint predictive distribution and regional averages} Site AR(1) treats forecast errors at different nodes as independent, whereas STAR gives a joint predictive distribution with covariance $\boldsymbol{E}\,\mathrm{diag}(q_j)\boldsymbol{E}^T$. As a fair competitor for joint quantities we used site AR(1) with the empirical correlation matrix of its training innovations on the study region, shrunk towards the identity by the Ledoit--Wolf method \citep{Ledoit2004} (shrinkage intensity $0.011$; about 9.2 million correlation parameters against about ten for STAR; the sample matrix has rank 1824, so 2469 eigenvalues of the shrunk matrix equal $0.011\times1824/1825\approx0.011$, directions to which the joint log score is sensitive). With the same mean we computed (1) the log score of the 4293-dimensional joint Gaussian predictive distribution, $\big[n_s\log2\pi+\log|\boldsymbol{\Sigma}|+\boldsymbol{\epsilon}^T\boldsymbol{\Sigma}^{-1}\boldsymbol{\epsilon}\big]/n_s$, with $\boldsymbol{\epsilon}$ the vector of forecast errors, $\boldsymbol{\Sigma}$ the predictive covariance and $n_s=4293$, a strictly proper scoring rule for Gaussian predictive distributions \citep{Gneiting2007}; (2) the CRPS of forecasts of the means of $3\times3$ (459) and $9\times9$ (45) node blocks and of the whole region, with predictive variance $\boldsymbol{\varpi}^T\boldsymbol{\Sigma}\boldsymbol{\varpi}$ for the averaging weights $\boldsymbol{\varpi}$; and (3) the coverage of 90\% intervals for these means.
+
+\begin{table}[!ht]
+\centering
+\caption{Evaluation of the joint predictive distribution on the study region, 2024, with the same mean (two-stage band coefficients in seven bands). Lower is better for the log score and CRPS.}\label{tab:joint}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccc}
+\toprule
+Criterion & Site AR(1) & Site AR(1) + empirical correlation & STAR\\
+\midrule
+Marginal CRPS per node & $0.5563$ & $0.5563$ & $0.5558$\\
+Joint log score (per node) & $2.845$ & $\mathbf{-1.117}$ & $-0.677$\\
+CRPS, $3\times3$ block means & $0.600$ & $0.535$ & $0.534$\\
+CRPS, $9\times9$ block means & $0.598$ & $0.474$ & $0.475$\\
+CRPS, regional mean & $0.279$ & $0.209$ & $0.204$\\
+90\% coverage, $3\times3$ blocks & $0.48$ & $0.91$ & $0.90$\\
+90\% coverage, $9\times9$ blocks & $0.20$ & $0.91$ & $0.92$\\
+90\% coverage, regional mean & $0.07$ & $0.91$ & $0.89$\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Both models with spatial dependence are much better than the independence model, whose intervals for regional means are far too narrow (coverage $0.07$ to $0.48$; Table~\ref{tab:joint}). In the CRPS of regional means STAR, with about ten parameters, is on par with the empirical competitor (bootstrap $p=0.91$ for $3\times3$ and $p=0.58$ for $9\times9$ blocks; for the regional mean STAR is slightly better, $0.204$ versus $0.209$, $p_{\mathrm{Holm}}=0.003$), with slightly lower coverage for the regional mean ($0.89$ versus $0.91$). In the joint log score the empirical competitor is significantly better (difference $0.44$ units per node, i.e.\ $0.22$ nats; $p=9\times10^{-15}$, $1\times10^{-6}$ and $1\times10^{-4}$ at bandwidths 7, 30 and 90 days; bootstrap $p<10^{-4}$), so STAR does not reproduce the full correlation structure. The competitor is a benchmark of flexibility, not a scalable method: for a full reanalysis grid ($N$ of order $10^5$ to $10^6$) it needs $O(N^2)$ memory and $T\gg N$ or heavy shrinkage. A scalable competitor is compared in Section~\ref{sec:spde}.
+
+The advantage of band coefficients is uniform over the year (Fig.~\ref{fig:monthly}): the main model beats site AR(1) with common coefficients in all 12 months (by 2.6 to 20\%), and the monthly difference between STAR and site AR(1) with the same mean is below 1.3\% in every month. The one-stage model is much worse in the cold months (11 to 18\% worse than the main model from November to February) and about equal in the warm months; we have not disentangled the mechanism.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.85\textwidth]{Fig05_monthly_crps_2024}
+\caption{Monthly mean CRPS of one-step forecasts in 2024 on the study region: main model (STAR with two-stage band coefficients in seven bands), site AR(1) with the same coefficients, the one-stage model, and site AR(1) with common coefficients.}\label{fig:monthly}
+\end{figure}
+
+\subsection{Second test year: 2025}\label{sec:forecast25}
+The 2025 data were obtained after all modelling choices and are a genuine out-of-sample test. All models used the 2019--2023 parameters without refitting, and the filter continued from the end of 2024. The tests are those of Section~\ref{sec:design}, with the Holm correction over nine comparisons (the previous seven, the seven-band versus three-band main model, and QD1 versus the main model).
+
+\paragraph{Boundary between prior and posterior decisions} (1) \emph{Before any out-of-sample evaluation:} the nine-point stencil, the reflecting boundary, the spectral decomposition and AR(1) dynamics for each mode. (2) \emph{After seeing the 2024 results and before obtaining 2025:} the buffer, the mode-specific means, the split of $\mathcal{B}_2$ into five sub-bands and the choice of two-stage estimation; we also count here the boundary $w=0.05$, the three-band structure, the intrinsic field with a separate constant mode and $\kappa_1$, which were chosen in preliminary analyses but are not documented to have been fixed before the 2024 scoring. For this group only 2025 is an independent test. (3) \emph{Diagnostic results that did not change the main model:} the split of $\mathcal{B}_1$, evaluated on 2025 (below), and QD1. No decision about the main model was made after seeing the 2025 data.
+The main 2024 results are reproduced in 2025 (Table~\ref{tab:scores}). (1) Scale-dependent coefficients reduce the CRPS by 13.7\% relative to common coefficients (site AR(1); $p_{\mathrm{Holm}}=3\times10^{-31}$, $5\times10^{-13}$ and $2\times10^{-7}$; bootstrap $p<10^{-4}$). (2) The seven-band main model is 0.33\% better than the three-band model ($p_{\mathrm{Holm}}=3\times10^{-9}$, $1.5\times10^{-4}$ and $0.010$; bootstrap $p<10^{-4}$), confirming the five sub-bands on new data, although the gain is small. (3) With the same mean, STAR is 0.37\% worse than site AR(1), not significantly ($p=0.08$, $0.19$ and $0.31$; bootstrap $p=0.17$); in neither year does STAR give a marginal advantage. (4) The one-stage model is 4.8\% worse than the main model ($p_{\mathrm{Holm}}=6\times10^{-4}$, $0.027$ and $0.10$; bootstrap $p=0.0065$), not significant at all three bandwidths and again concentrated in the cold months (November to January, 14 to 18\%). (5) QD1 does not differ significantly from the main model (0.33\% better, $p=0.60$ to $0.80$; bootstrap $p=0.73$). (6) With common coefficients STAR is again slightly better (0.85\%, $p_{\mathrm{Holm}}=0.014$ to $0.061$; bootstrap $p=0.017$). The main model's 90\% coverage is $0.90$ and the calibration pattern recurs (mean $z^2$ $0.52$ at boundary nodes and $1.08$ at distance at least 16).
+
+\paragraph{Two additional checks} After the main model was fixed, two further checks were run (details in Section~S7 of the Supplementary Material); neither changes the main model. (1) \emph{Net effect of the buffer.} Refitting the whole two-stage procedure on the study region without buffer gives a CRPS of $0.5692$ (2024) and $0.5735$ (2025); the buffer thus reduces the CRPS by 2.4 and 1.8\% (bootstrap $p=0.0013$ and $0.013$), about half through the mean model and half by removing the relative deficit of STAR near the boundary (without the buffer STAR is 1.0 and 1.2\% worse than site AR(1)). The buffer does not remove the calibration heterogeneity in the interior. (2) \emph{Out-of-sample split of $\mathcal{B}_1$} into two sub-bands (6 and 35 modes; 29 more coefficients). This reduces the 2025 CRPS from $0.5632$ to $0.5435$, i.e.\ by 3.5\% ($p=7\times10^{-12}$, $8.8\times10^{-6}$ and $4.4\times10^{-4}$; bootstrap $p<10^{-4}$), ten times the gain of splitting $\mathcal{B}_2$, but calibration worsens: $\kappa_1$ falls from $5.50$ to $4.36$ and the 2025 coverage from $0.897$ to $0.880$. Coefficient heterogeneity at the largest scales is thus the main remaining error of the mean model.
+
+\subsection{Comparison with a separable SPDE model}\label{sec:spde}
+As a standard scalable competitor we fitted the separable model with AR(1) dynamics and a Mat\'ern innovation field using the SPDE approach \citep{lindgren2011} and INLA \citep{Rue2009} (a model of this type was used for monthly rainfall by \citet{Hosseini2017}). The data subset, models, criteria and decision rule were written down before fitting. All three models (site AR(1), SPDE, STAR) were fitted to the same field, the main-model residuals on a lattice thinned by two ($54\times41=2214$ nodes, 1107 in the study region), so only the dependence model is compared. The competitor is
+\[
+r_t(s)=\xi_t(s)+\varepsilon_t(s),\qquad \xi_t=\rho\,\xi_{t-1}+\sqrt{1-\rho^2}\,\omega_t,
+\]
+with $\omega_t$ a stationary Mat\'ern field ($\nu=1$) on a mesh with 1912 vertices, independent noise $\varepsilon_t$ and PC priors \citep{Fuglstad2019}; all spatial scales share $\rho$, whereas in STAR $\phi_j$ depends on frequency. Because a full-year INLA fit was not possible in 15.5\,GB of memory (a 60-day fit took $2.9$ hours and $12.7$\,GB), all models were trained on the first 60 days of 2023 and produced one-step forecasts for 2024 and 2025 with fixed parameters (SPDE: INLA hyperparameter mode, exact Kalman filter in mesh space; STAR fitted in under a second). The pre-specified primary criterion was the 2025 CRPS. Design details are in Section~S8 of the Supplementary Material.
+
+\begin{table}[!ht]
+\centering
+\caption{Comparison with the separable SPDE model on the 1107 study-region nodes of the thinned lattice; all three models trained on the first 60 days of 2023. Mean CRPS, with RMSE and 90\% coverage in parentheses; last column, joint log score per node (lower is better).}\label{tab:spde}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llcc}
+\toprule
+Year & Model & CRPS (RMSE, coverage) & Log score\\
+\midrule
+2024 & Site AR(1) & $0.5711\ (1.028,\ 0.837)$ & $3.04$\\
+ & Separable SPDE & $0.5681\ (1.029,\ 0.861)$ & $1.10$\\
+ & STAR & $\mathbf{0.5630}\ (\mathbf{1.018},\ 0.860)$ & $\mathbf{0.74}$\\
+\midrule
+2025 & Site AR(1) & $0.5778\ (1.037,\ 0.832)$ & $3.09$\\
+ & Separable SPDE & $0.5776\ (1.047,\ 0.856)$ & $1.08$\\
+ & STAR & $\mathbf{0.5706}\ (\mathbf{1.032},\ 0.856)$ & $\mathbf{0.72}$\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Result} By the pre-specified rule, STAR is significantly better than SPDE in 2025: its CRPS is 1.2\% lower ($p_{\mathrm{Holm}}=6\times10^{-7}$, $8\times10^{-7}$ and $2\times10^{-6}$ at bandwidths 7, 30 and 90 days; bootstrap $p=10^{-4}$); in 2024 the difference is 0.9\% and also significant at all three bandwidths. In the joint log score the gap is larger ($0.36$ units per node, i.e.\ $0.18$ nats; $p<10^{-23}$) and present in every month, consistent with the non-separability of STAR mattering more for the joint distribution than for the marginals. The calibration of SPDE is more uniform in space (mean $z^2$ $1.26$ to $1.50$ from edge to interior, against $1.04$ to $1.58$ for STAR), but not better on average.
+
+\paragraph{Seasonal robustness (exploratory)} We repeated the comparison on three further 60-day training windows of 2023, with the design and a reporting rule recorded before the new INLA fits (robustness across seasons requires significance after Holm correction over the four windows at all three bandwidths in every window). Table~\ref{tab:spde_season} shows that the rule is not met: STAR is better with winter training, SPDE with autumn training (by 1.6\%, $p_{\mathrm{Holm}}\le1.1\times10^{-4}$ at all three bandwidths), and with spring and summer training SPDE is better by 0.5\% and 1.1\%, not significantly. In 2024 SPDE is better with all three non-winter windows (by 1.3\% to 1.6\%). The joint log score of STAR, however, is better in every window and both years, by $0.36$ to $0.44$ units per node ($p<10^{-21}$, $L=30$).
+
+\begin{table}[!ht]
+\centering
+\caption{Exploratory seasonal extension of Table~\ref{tab:spde}: STAR versus separable SPDE trained on four 60-day windows of 2023 and evaluated in 2025 (1107 study-region nodes). Relative CRPS difference (STAR$-$SPDE)/SPDE (negative: STAR better) with Holm-adjusted Diebold--Mariano $p$-value at $L=30$ (Holm over the four windows), and joint log score per node (lower is better). The winter row repeats Table~\ref{tab:spde}.}\label{tab:spde_season}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccc}
+\toprule
+Training window & CRPS STAR & CRPS SPDE & Difference ($p_{\mathrm{Holm}}$) & Log score STAR & Log score SPDE\\
+\midrule
+Winter (1 Jan--1 Mar) & $0.5706$ & $0.5776$ & $-1.2\%$ ($2\times10^{-6}$) & $0.72$ & $1.08$\\
+Spring (1 Apr--30 May) & $0.5749$ & $0.5718$ & $+0.5\%$ ($0.27$) & $0.88$ & $1.31$\\
+Summer (1 Jul--29 Aug) & $0.5819$ & $0.5759$ & $+1.1\%$ ($0.27$) & $0.86$ & $1.30$\\
+Autumn (1 Oct--29 Nov) & $0.5909$ & $0.5815$ & $+1.6\%$ ($2\times10^{-5}$) & $0.75$ & $1.11$\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Training on 60 days miscalibrates the models (coverage $0.86$ with winter training; STAR trained on all of 2023 has coverage $0.90$ and CRPS $0.5636$ in 2025), the comparison uses a thinned lattice, a fixed mean and plug-in parameters, and only one family of scalable competitors was examined. In short, on this subset STAR was clearly better than the separable SPDE model in the joint log score whatever the training window, whereas in the marginal CRPS the two are close and the ranking depends on the training season; on the same window, the cost of STAR is several orders of magnitude lower.

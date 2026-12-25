@@ -1,0 +1,611 @@
+"label","printed","actual","ok"
+"cut 0.138",0.138,0.137973,TRUE
+"cut 0.381",0.381,0.380731,TRUE
+"cut 1.05",1.05,1.05061,TRUE
+"cut 2.90",2.9,2.89912,TRUE
+"n modes band 1",1,1,TRUE
+"n modes band 2",41,41,TRUE
+"n modes band 3",69,69,TRUE
+"n modes band 4",186,186,TRUE
+"n modes band 5",540,540,TRUE
+"n modes band 6",1864,1864,TRUE
+"n modes band 7",6263,6263,TRUE
+"wl 28",28,28.0993,TRUE
+"wl 17",17,16.9154,TRUE
+"wl 10",10,10.1829,TRUE
+"wl 6",6,6.12998,TRUE
+"wl 3.7",3.7,3.69017,TRUE
+"wl 2.2",2.2,2.22144,TRUE
+"n coef 190",190,190,TRUE
+"p0 16",16,16,TRUE
+"29 per other band",1,1,TRUE
+"CRPS pooled_siteAR1",0.6337,0.633711,TRUE
+"CRPS pooled_STAR",0.629,0.628972,TRUE
+"CRPS bandOLS_siteAR1",0.5563,0.556254,TRUE
+"CRPS bandOLS_STAR",0.5558,0.555784,TRUE
+"CRPS bandGLS_siteAR1",0.5881,0.588086,TRUE
+"CRPS bandGLS_STAR",0.5953,0.595287,TRUE
+"cov90 pooled_siteAR1",0.914,0.913746,TRUE
+"cov90 pooled_STAR",0.889,0.888583,TRUE
+"cov90 bandOLS_siteAR1",0.909,0.909475,TRUE
+"cov90 bandOLS_STAR",0.9,0.900426,TRUE
+"cov90 bandGLS_siteAR1",0.905,0.904797,TRUE
+"cov90 bandGLS_STAR",0.845,0.845372,TRUE
+"RMSE pooled_siteAR1",1.16,1.15997,TRUE
+"RMSE pooled_STAR",1.151,1.15098,TRUE
+"RMSE bandOLS_siteAR1",1.009,1.00851,TRUE
+"RMSE bandOLS_STAR",1.006,1.00649,TRUE
+"RMSE bandGLS_siteAR1",1.066,1.06628,TRUE
+"RMSE bandGLS_STAR",1.07,1.06992,TRUE
+"band vs common 12.2%",-12.2,-12.2227,TRUE
+"pHolm L7 1e-26",-26,-25.8983,TRUE
+"pHolm L30 1.5e-10",1.5e-10,1.5193e-10,TRUE
+"pHolm L90 3.2e-6",3.2e-06,3.20095e-06,TRUE
+"STAR vs AR1 0.08%",0.08,0.0846309,TRUE
+"p STAR vs AR1 L 7",0.67,0.672851,TRUE
+"p STAR vs AR1 L 30",0.66,0.656641,TRUE
+"p STAR vs AR1 L 90",0.61,0.609886,TRUE
+"pooled STAR better 0.75%",0.75,0.747872,TRUE
+"pHolm pooled min 0.010",0.01,0.00958946,TRUE
+"pHolm pooled max 0.052",0.052,0.0517935,TRUE
+"GLS vs OLS 7.1%",7.1,7.10772,TRUE
+"pHolm GLS L7 1.8e-6",1.8e-06,1.80696e-06,TRUE
+"pHolm GLS L30 0.002",0.002,0.00201564,TRUE
+"pHolm GLS L90 0.011",0.011,0.0107863,TRUE
+"3-band gap 8.3%",8.3,8.33832,TRUE
+"3-band CRPS main 0.5579",0.5579,0.557884,TRUE
+"3-band CRPS joint 0.6044",0.6044,0.604402,TRUE
+"K5 gain 0.38%",0.38,0.376516,TRUE
+"boot band vs common <1e-4",1,1,TRUE
+"boot STAR vs AR1 0.66",0.66,0.66445,TRUE
+"boot pooled STAR 0.015",0.015,0.01475,TRUE
+"boot GLS vs OLS 3.5e-4",0.00035,0.00035,TRUE
+"CBB size min 0.07",0.07,0.068,TRUE
+"CBB size max 0.18",0.18,0.177,TRUE
+"n interior >=16",4134,4134,TRUE
+"interior STAR 0.5561",0.5561,0.556059,TRUE
+"interior AR1 0.5568",0.5568,0.55682,TRUE
+"QD1 insample OLS 1.038",1.038,1.03788,TRUE
+"QD1 insample 0.977",0.977,0.976859,TRUE
+"QD1 insample gain 5.9%",5.9,5.8795,TRUE
+"QD1 CRPS 0.5547",0.5547,0.554681,TRUE
+"QD1 p 0.85",0.85,0.8533,TRUE
+"QD1 cov 0.88",0.88,0.880641,TRUE
+"QD1 K1 CRPS 0.5573",0.5573,0.557274,TRUE
+"QD1 K1 p 0.92",0.92,0.9188,TRUE
+"LS indep",2.845,2.845,TRUE
+"LS LW",-1.117,-1.11691,TRUE
+"LS STAR",-0.677,-0.67736,TRUE
+"block CRPS bandOLS_siteAR1 b3",0.6,0.59989,TRUE
+"block cov bandOLS_siteAR1 b3",0.48,0.479053,TRUE
+"block CRPS bandOLS_siteAR1 b9",0.598,0.598494,TRUE
+"block cov bandOLS_siteAR1 b9",0.2,0.1966,TRUE
+"block CRPS bandOLS_siteAR1 all",0.279,0.279073,TRUE
+"block cov bandOLS_siteAR1 all",0.07,0.0710383,TRUE
+"block CRPS bandOLS_siteAR1_LW b3",0.535,0.534524,TRUE
+"block cov bandOLS_siteAR1_LW b3",0.91,0.909318,TRUE
+"block CRPS bandOLS_siteAR1_LW b9",0.474,0.474032,TRUE
+"block cov bandOLS_siteAR1_LW b9",0.91,0.9119,TRUE
+"block CRPS bandOLS_siteAR1_LW all",0.209,0.208694,TRUE
+"block cov bandOLS_siteAR1_LW all",0.91,0.912568,TRUE
+"block CRPS bandOLS_STAR b3",0.534,0.534391,TRUE
+"block cov bandOLS_STAR b3",0.9,0.902943,TRUE
+"block CRPS bandOLS_STAR b9",0.475,0.474776,TRUE
+"block cov bandOLS_STAR b9",0.92,0.915118,TRUE
+"block CRPS bandOLS_STAR all",0.204,0.204128,TRUE
+"block cov bandOLS_STAR all",0.89,0.887978,TRUE
+"LS diff 0.44",0.44,0.43955,TRUE
+"p LS L7 9e-15",9e-15,9.3826e-15,TRUE
+"p LS L30 1e-6",1e-06,1.27731e-06,TRUE
+"p LS L90 1e-4",1e-04,0.000121321,TRUE
+"boot LS <1e-4",1,1,TRUE
+"boot b3 0.91",0.91,0.9121,TRUE
+"boot b9 0.58",0.58,0.58145,TRUE
+"boot all holm 0.003",0.003,0.0033,TRUE
+"all STAR better",1,1,TRUE
+"LW shrinkage 0.011",0.011,0.011,TRUE
+"monthly gain min 2.6",2.6,2.56627,TRUE
+"monthly gain max 20",20,19.9453,TRUE
+"monthly STAR vs AR1 < 1.3",1,1,TRUE
+"GLS winter min 11",11,10.9251,TRUE
+"GLS winter max 18",18,17.7411,TRUE
+"edge z2 0.54",0.54,0.541514,TRUE
+"z2 crosses 1 near 22",22,23,TRUE
+"deep z2 ~1.2",1.2,1.19115,TRUE
+"AR1 z2 min 0.93",0.93,0.929443,TRUE
+"AR1 z2 max 1.02",1.02,1.02144,TRUE
+"GLS deep ~1.8",1.8,1.78369,TRUE
+"interval ~10% narrow",10,9.54451,TRUE
+"v edge 2.29",2.29,2.28836,TRUE
+"v 12 1.36",1.36,1.3623,TRUE
+"v 22 1.05",1.05,1.04516,TRUE
+"v centre 0.76",0.76,0.764055,TRUE
+"v ratio ~3",3,2.99502,TRUE
+"emp MSE min 0.91",0.91,0.90919,TRUE
+"emp MSE max 1.09",1.09,1.08631,TRUE
+"LW eigen = delta*mu count 2469 (rank 1824 after centring; verified numerically 2026-12-20)",2469,2469,TRUE
+"dew B0 6.13",6.13,6.13394,TRUE
+"dew B1 5.60",5.6,5.602,TRUE
+"dew B2_1 2.08",2.08,2.07527,TRUE
+"dew B2_5 0.46",0.46,0.459877,TRUE
+"dew DK min 0.24",0.24,0.239255,TRUE
+"dew DK max 0.32",0.32,0.320029,TRUE
+"mslp B0 0.01",0.01,0.00854325,TRUE
+"mslp B1 -0.10",-0.1,-0.100304,TRUE
+"mslp B2_1 -3.15",-3.15,-3.15138,TRUE
+"mslp B2_5 -7.66",-7.66,-7.65985,TRUE
+"mslp monotone",1,1,TRUE
+"solar B0",2.49,2.48889,TRUE
+"solar B1",1.94,1.94228,TRUE
+"solar B2_1",0.9,0.895573,TRUE
+"solar B2_2",0.65,0.647683,TRUE
+"solar B2_3",0.35,0.354539,TRUE
+"solar B2_4",-0.24,-0.23658,TRUE
+"solar B2_5",-2,-1.99864,TRUE
+"soil B1 -2.80",-2.8,-2.80147,TRUE
+"soil B2_5 -0.72",-0.72,-0.717027,TRUE
+"3-band mslp B2 -4.04",-4.04,-4.03903,TRUE
+"ratio 2.4",2.4,2.43063,TRUE
+"dew B1 joint 3.48",3.48,3.48471,TRUE
+"naive/DK med B0",0.52,0.518025,TRUE
+"naive/DK min B0",0.44,0.441369,TRUE
+"naive/DK max B0",0.73,0.728369,TRUE
+"DK growth B0",1.14,1.14428,TRUE
+"naive/DK med B1",0.29,0.292672,TRUE
+"naive/DK min B1",0.13,0.125687,TRUE
+"naive/DK max B1",0.47,0.471405,TRUE
+"DK growth B1",1.19,1.19146,TRUE
+"naive/DK med B2_1",0.28,0.281328,TRUE
+"naive/DK min B2_1",0.067,0.0666942,TRUE
+"naive/DK max B2_1",0.54,0.541712,TRUE
+"DK growth B2_1",1.27,1.27276,TRUE
+"naive/DK med B2_2",0.17,0.168008,TRUE
+"naive/DK min B2_2",0.037,0.0374487,TRUE
+"naive/DK max B2_2",0.47,0.470301,TRUE
+"DK growth B2_2",1.16,1.15735,TRUE
+"naive/DK med B2_3",0.11,0.109321,TRUE
+"naive/DK min B2_3",0.021,0.0212655,TRUE
+"naive/DK max B2_3",0.44,0.444807,TRUE
+"DK growth B2_3",1.17,1.17473,TRUE
+"naive/DK med B2_4",0.071,0.0709072,TRUE
+"naive/DK min B2_4",0.011,0.0111657,TRUE
+"naive/DK max B2_4",0.36,0.360901,TRUE
+"DK growth B2_4",1.18,1.17514,TRUE
+"naive/DK med B2_5",0.046,0.0460281,TRUE
+"naive/DK min B2_5",0.0066,0.00660713,TRUE
+"naive/DK max B2_5",0.31,0.30717,TRUE
+"DK growth B2_5",1.11,1.10649,TRUE
+"under x2 B0",2,1.93041,TRUE
+"under x22 B2_5",22,21.7259,TRUE
+"dew B2_5 naive 0.0017",0.0017,0.00167498,TRUE
+"dew B2_5 DK 0.25",0.25,0.253512,TRUE
+"3-band post B0 0.92",0.92,0.915499,TRUE
+"3-band post B1 0.70",0.7,0.703084,TRUE
+"3-band post B2 0.059",0.059,0.0587846,TRUE
+"DK growth min 11%",11,10.6492,TRUE
+"DK growth max 27%",27,27.2758,TRUE
+"sig B0 11",11,11,TRUE
+"sig B1 13",13,13,TRUE
+"sig sub 27",27,27,TRUE
+"sig total 51",51,51,TRUE
+"expected ~7 of 145",7,6.59754,TRUE
+"3-band med 1.21",1.21,1.21121,TRUE
+"sub med min 0.30",0.3,0.300941,TRUE
+"sub med max 0.60",0.6,0.599888,TRUE
+"origin B0 1",0.0767,0.0767323,TRUE
+"origin B0 2",0.0767,0.0767323,TRUE
+"origin B0 3",0.0707,0.0707457,TRUE
+"origin B0 4",0.0707,0.0707457,TRUE
+"origin B1 1",0.691,0.691009,TRUE
+"origin B1 2",0.6702,0.670177,TRUE
+"origin B1 3",0.6393,0.639258,TRUE
+"origin B1 4",0.7538,0.753788,TRUE
+"origin B2_1 1",0.1154,0.115371,TRUE
+"origin B2_1 2",0.1158,0.115757,TRUE
+"origin B2_1 3",0.1141,0.114139,TRUE
+"origin B2_1 4",0.1148,0.114823,TRUE
+"origin B2_2 1",0.0772,0.0772088,TRUE
+"origin B2_2 2",0.0773,0.0772623,TRUE
+"origin B2_2 3",0.0767,0.0766618,TRUE
+"origin B2_2 4",0.0769,0.0768816,TRUE
+"origin B2_3 1",0.0461,0.0460565,TRUE
+"origin B2_3 2",0.0461,0.0461104,TRUE
+"origin B2_3 3",0.0458,0.0457676,TRUE
+"origin B2_3 4",0.0459,0.0458539,TRUE
+"origin B2_4 1",0.0247,0.024673,TRUE
+"origin B2_4 2",0.0248,0.0247673,TRUE
+"origin B2_4 3",0.0244,0.0244229,TRUE
+"origin B2_4 4",0.0244,0.0244398,TRUE
+"origin B2_5 1",0.0068,0.00683031,TRUE
+"origin B2_5 2",0.0068,0.00678021,TRUE
+"origin B2_5 3",0.0067,0.0067219,TRUE
+"origin B2_5 4",0.0067,0.00673229,TRUE
+"total K5 1",1.0379,1.03788,TRUE
+"total K5 2",1.0176,1.01759,TRUE
+"total K5 3",0.9777,0.977717,TRUE
+"total K5 4",1.0933,1.09326,TRUE
+"total K1 1",1.0429,1.04285,TRUE
+"total K1 2",1.0596,1.05961,TRUE
+"total K1 3",0.9852,0.985209,TRUE
+"total K1 4",1.1249,1.1249,TRUE
+"total B1x2 1",0.9745,0.974495,TRUE
+"total B1x2 2",0.9664,0.96641,TRUE
+"total B1x2 3",0.9333,0.933319,TRUE
+"total B1x2 4",0.9443,0.944294,TRUE
+"text 1.038",1.038,1.03788,TRUE
+"text 0.978",0.978,0.977717,TRUE
+"text 1.093",1.093,1.09326,TRUE
+"text 0.639",0.639,0.639258,TRUE
+"text 0.754",0.754,0.753788,TRUE
+"text 0.691",0.691,0.691009,TRUE
+"sub spread < 2%",1,1,TRUE
+"3-band B2 QDQ 0.298",0.298,0.298098,TRUE
+"3-band B2 LEV1 0.276",0.276,0.276329,TRUE
+"text 0.944",0.944,0.944294,TRUE
+"text 0.974",0.974,0.974495,TRUE
+"q spread B1 ~110",110,110.738,TRUE
+"B1 split 6 modes",6,6,TRUE
+"origin count LEVQ",25,25,TRUE
+"origin count QD1",47,47,TRUE
+"origin count QDQ",49,49,TRUE
+"share QD1 min 69",69,69.4967,TRUE
+"share QD1 max 108",108,107.668,TRUE
+"B1 share weights 58",58,58.3296,TRUE
+"B1 share QD 28",28,27.6957,TRUE
+"reproduction max 0.06",0.06,0.0604135,TRUE
+"Wald B0 L7",72.4,72.4242,TRUE
+"Wald B0 L30",67.7,67.7284,TRUE
+"Wald B0 L90",86.7,86.7487,TRUE
+"Wald B1 7",662,661.999,TRUE
+"Wald B1 30",523,523.281,TRUE
+"Wald B1 90",504,504.037,TRUE
+"Wald B2 7",836,835.988,TRUE
+"Wald B2 30",738,737.726,TRUE
+"Wald B2 90",781,780.566,TRUE
+"p B0 L7 1.6e-12",1.6e-12,1.61488e-12,TRUE
+"p B0 L30 1.4e-11",1.4e-11,1.39008e-11,TRUE
+"p B0 L90 2.1e-15",2.1e-15,2.12163e-15,TRUE
+"p B1,B2 all < 1e-100",1,1,TRUE
+"R2 B0 6.8",6.8,6.84699,TRUE
+"R2 B1 4.4",4.4,4.44953,TRUE
+"R2 B2 1.1",1.1,1.11664,TRUE
+"soil B1 without leads -2.80",-2.8,-2.80393,TRUE
+"soil B1 with leads -1.07",-1.07,-1.07018,TRUE
+"main b100",-0.4549,-0.454865,TRUE
+"main lo b100",-0.455,-0.45498,TRUE
+"main hi b100",-0.4548,-0.454752,TRUE
+"main b010",-0.4875,-0.48746,TRUE
+"main lo b010",-0.4875,-0.487501,TRUE
+"main hi b010",-0.4874,-0.48742,TRUE
+"main b110",0.2212,0.221163,TRUE
+"main lo b110",0.2211,0.2211,TRUE
+"main hi b110",0.2212,0.221227,TRUE
+"main b001",0.6208,0.620781,TRUE
+"main lo b001",0.6203,0.620339,TRUE
+"main hi b001",0.6212,0.621229,TRUE
+"main b101",0.0172,0.0171979,TRUE
+"main lo b101",0.0169,0.0168553,TRUE
+"main hi b101",0.0175,0.017543,TRUE
+"main b011",0.0073,0.00734662,TRUE
+"main lo b011",0.007,0.00701871,TRUE
+"main hi b011",0.0077,0.00766342,TRUE
+"main b111",-0.0048,-0.0047899,TRUE
+"main lo b111",-0.005,-0.00503391,TRUE
+"main hi b111",-0.0045,-0.0045481,TRUE
+"main phi0",0.673,0.673213,TRUE
+"main phi0 lo",0.639,0.639288,TRUE
+"main phi0 hi",0.707,0.707054,TRUE
+"main sq",0.00976,0.00975861,TRUE
+"main sq lo",0.00975,0.00975045,TRUE
+"main sq hi",0.00977,0.00976677,TRUE
+"main kap",5.5,5.50074,TRUE
+"main kap lo",5.45,5.44539,TRUE
+"main kap hi",5.56,5.55684,TRUE
+"joint b100",-0.4563,-0.456316,TRUE
+"joint b001",0.6379,0.637927,TRUE
+"joint b101",0.0156,0.0156163,TRUE
+"joint b011",0.0067,0.00671169,TRUE
+"joint phi0",0.755,0.75465,TRUE
+"joint sq",0.00957,0.00956724,TRUE
+"joint kap",4.16,4.1579,TRUE
+"main max rhat 1.001",1.001,1.00087,TRUE
+"main min ess 6958",6958,6958.47,TRUE
+"joint max rhat 1.010",1.01,1.00989,TRUE
+"joint min ess",1309,1309.11,TRUE
+"separable prod 0.2217",0.2217,0.221729,TRUE
+"1+2psi010 0.025",0.025,0.0250792,TRUE
+"1+2psi100 0.090",0.09,0.0902692,TRUE
+"phi range lo 0.553",0.553,0.552581,TRUE
+"phi range hi 0.660",0.66,0.659648,TRUE
+"3-band b001 0.6680",0.668,0.667965,TRUE
+"fixed-mean b001 0.6667",0.6667,0.666745,TRUE
+"3-band b011 -0.0046",-0.0046,-0.00459558,TRUE
+"3-band b101 -0.0012",-0.0012,-0.00123926,TRUE
+"domain-mean innovation SD 0.28",0.28,0.276997,TRUE
+"lambda0 median 1.42e-5",1.42,1.41885,TRUE
+"lambda0 q025 1.33e-5",1.33,1.3293,TRUE
+"lambda0 q975 1.51e-5",1.51,1.51245,TRUE
+"n B1",41,41,TRUE
+"chain minutes 186",186,186.243,TRUE
+"acf1 B0 0.11",0.11,0.109974,TRUE
+"acf2 B0 -0.15",-0.15,-0.154002,TRUE
+"acf1 B1 -0.15",-0.15,-0.151072,TRUE
+"acf1 sub min -0.07",-0.07,-0.0734909,TRUE
+"acf1 sub max -0.03",-0.03,-0.0299155,TRUE
+"acf7 sub min 0.04",0.04,0.0364997,TRUE
+"acf7 sub max 0.05",0.05,0.0530516,TRUE
+"free phi B1 -0.15",-0.15,-0.145987,TRUE
+"sige ms min |gain| 2.2e3",2200,2215.98,TRUE
+"sige ms max 2.4e6",2400000,2374840,TRUE
+"sim int cover min 0.92",0.92,0.92,TRUE
+"sim int cover max 0.96",0.96,0.96,TRUE
+"sim fixed b001 0.64",0.64,0.64,TRUE
+"sim fixed bias -9.2e-4",-0.00092,-0.000916421,TRUE
+"sim beta cover min 0.89",0.89,0.89,TRUE
+"sim beta cover max 0.98",0.98,0.98,TRUE
+"kf 108 extrap 10.5",10.5,10.547,TRUE
+"ratio 108 ~46",46,45.9562,TRUE
+"ss 108 T1826",0.23,0.2295,TRUE
+"2025 CRPS pooled_siteAR1",0.6505,0.65052,TRUE
+"2025 RMSE pooled_siteAR1",1.188,1.18799,TRUE
+"2025 cov pooled_siteAR1",0.907,0.907306,TRUE
+"2025 CRPS pooled_STAR",0.645,0.645,TRUE
+"2025 RMSE pooled_STAR",1.179,1.17889,TRUE
+"2025 cov pooled_STAR",0.882,0.882081,TRUE
+"2025 CRPS bandOLS_siteAR1",0.5611,0.561119,TRUE
+"2025 RMSE bandOLS_siteAR1",1.018,1.0177,TRUE
+"2025 cov bandOLS_siteAR1",0.908,0.908488,TRUE
+"2025 CRPS bandOLS_STAR",0.5632,0.563169,TRUE
+"2025 RMSE bandOLS_STAR",1.02,1.02014,TRUE
+"2025 cov bandOLS_STAR",0.897,0.897169,TRUE
+"2025 CRPS bandGLS_siteAR1",0.5841,0.584094,TRUE
+"2025 RMSE bandGLS_siteAR1",1.063,1.06299,TRUE
+"2025 cov bandGLS_siteAR1",0.911,0.911475,TRUE
+"2025 CRPS bandGLS_STAR",0.5904,0.590445,TRUE
+"2025 RMSE bandGLS_STAR",1.065,1.06454,TRUE
+"2025 cov bandGLS_STAR",0.849,0.849194,TRUE
+"2025 CRPS QD1_STAR",0.5613,0.561323,TRUE
+"2025 RMSE QD1_STAR",1.018,1.01759,TRUE
+"2025 cov QD1_STAR",0.878,0.878476,TRUE
+"2025 K1 CRPS bandOLS_siteAR1",0.5632,0.563198,TRUE
+"2025 K1 RMSE bandOLS_siteAR1",1.021,1.02077,TRUE
+"2025 K1 cov bandOLS_siteAR1",0.908,0.908221,TRUE
+"2025 K1 CRPS bandOLS_STAR",0.565,0.565022,TRUE
+"2025 K1 RMSE bandOLS_STAR",1.023,1.02271,TRUE
+"2025 K1 cov bandOLS_STAR",0.896,0.896273,TRUE
+"2025 band vs common 13.7",-13.7,-13.743,TRUE
+"2025 band holm L7 3e-31",3e-31,2.7731e-31,TRUE
+"2025 band holm L30 5e-13",5e-13,4.77682e-13,TRUE
+"2025 band holm L90 2e-7",2e-07,1.79354e-07,TRUE
+"2025 band boot",1,1,TRUE
+"2025 K5 vs K1 0.33",-0.33,-0.327954,TRUE
+"2025 K5 holm L7 3e-9",3e-09,2.85736e-09,TRUE
+"2025 K5 holm L30 1.5e-4",0.00015,0.000152929,TRUE
+"2025 K5 holm L90 0.010",0.01,0.00971925,TRUE
+"2025 K5 boot",1,1,TRUE
+"2025 STAR vs AR1 0.37",0.37,0.365488,TRUE
+"2025 p STAR vs AR1 7",0.08,0.0823054,TRUE
+"2025 p STAR vs AR1 30",0.19,0.193581,TRUE
+"2025 p STAR vs AR1 90",0.31,0.31074,TRUE
+"2025 boot STAR vs AR1 0.17",0.17,0.17025,TRUE
+"2025 GLS 4.8",4.8,4.84332,TRUE
+"2025 GLS holm L7 6e-4",6e-04,0.000634786,TRUE
+"2025 GLS holm L30 0.027",0.027,0.0270358,TRUE
+"2025 GLS holm L90 0.10",0.1,0.0997008,TRUE
+"2025 GLS boot 0.0065",0.0065,0.0065,TRUE
+"2025 QD1 0.33",-0.33,-0.327832,TRUE
+"2025 QD1 p min 0.60",0.6,0.601585,TRUE
+"2025 QD1 p max 0.80",0.8,0.795016,TRUE
+"2025 QD1 boot 0.73",0.73,0.73365,TRUE
+"2025 pooled STAR 0.85",-0.85,-0.8485,TRUE
+"2025 pooled holm min 0.014",0.014,0.0142351,TRUE
+"2025 pooled holm max 0.061",0.061,0.0614869,TRUE
+"2025 pooled boot 0.017",0.017,0.01655,TRUE
+"2025 GLS winter min 14",14,13.9675,TRUE
+"2025 GLS winter max 18",18,17.5498,TRUE
+"2025 cov main 0.90",0.9,0.897169,TRUE
+"2025 z2 edge 0.52",0.52,0.519697,TRUE
+"2025 z2 >=16 1.08",1.08,1.08111,TRUE
+"12-14% range",1,1,TRUE
+"days 2019-2025",2557,2557,TRUE
+"node-days 22.9M",22.9,22.9209,TRUE
+"variant main reproduces 2024",0,6.37268e-14,TRUE
+"variant main reproduces 2025",0,1.44995e-13,TRUE
+"nobuf CRPS 2024 0.5692",0.5692,0.569237,TRUE
+"nobuf CRPS 2025 0.5735",0.5735,0.573452,TRUE
+"buffer gain 2024 2.4%",2.4,2.36344,TRUE
+"buffer gain 2025 1.8%",1.8,1.79313,TRUE
+"buffer p L30 2024 0.0013",0.0013,0.00132263,TRUE
+"buffer p L30 2025 0.011",0.011,0.0109994,TRUE
+"buffer boot 2024 0.0013",0.0013,0.0013,TRUE
+"buffer boot 2025 0.013",0.013,0.0126,TRUE
+"AR1 buffer gain 2024 1.3%",1.3,1.30923,TRUE
+"AR1 buffer gain 2025 1.0%",1,1.00438,TRUE
+"nobuf STAR worse 2024 1.0%",1,0.99419,TRUE
+"nobuf STAR worse 2025 1.2%",1.2,1.17158,TRUE
+"nobuf gap boot < 1e-4",1,1,TRUE
+"buffered gap n.s.",1,1,TRUE
+"nobuf z2 edge 0.63",0.63,0.63321,TRUE
+"nobuf z2 >=14 min 1.1",1.1,1.07241,TRUE
+"nobuf z2 >=14 max 1.3",1.3,1.32969,TRUE
+"main z2 study edge 0.80",0.8,0.797605,TRUE
+"main z2 deep 1.2",1.2,1.19171,TRUE
+"nobuf cov 0.92",0.92,0.918633,TRUE
+"nobuf cov 0.92 (2025)",0.92,0.918086,TRUE
+"B1x2 modes 6/35",1,1,TRUE
+"B1x2 extra coef 29",29,29,TRUE
+"B1x2 CRPS 2025 0.5435",0.5435,0.543498,TRUE
+"main CRPS 2025 0.5632",0.5632,0.563169,TRUE
+"B1x2 gain 2025 3.5%",3.5,3.49307,TRUE
+"B1x2 gain 2024 3.2%",3.2,3.2382,TRUE
+"B1x2 p L30 8.8e-6",8.8e-06,8.84624e-06,TRUE
+"B1x2 p L90 4.4e-4",0.00044,0.000444928,TRUE
+"B1x2 boot < 1e-4",1,1,TRUE
+"B1x2 RMSE 0.984",0.984,0.983592,TRUE
+"main RMSE 2025 1.020",1.02,1.02014,TRUE
+"B1x2 ten times K5 gain",10,10.5851,TRUE
+"B1x2 kappa1 4.36",4.36,4.35834,TRUE
+"main kappa1 5.50",5.5,5.5009,TRUE
+"B1x2 cov 2025 0.880",0.88,0.880404,TRUE
+"main cov 2025 0.897",0.897,0.897169,TRUE
+"B1x2 z2 deep min 1.25",1.25,1.24678,TRUE
+"B1x2 z2 deep max 1.37",1.37,1.37341,TRUE
+"sige unconstrained run ~1.7e3 lower",1700,1670.85,TRUE
+"buffer p L7 2024 5e-6",5e-06,5.33217e-06,TRUE
+"buffer p L90 2024 0.012",0.012,0.0123384,TRUE
+"buffer p L7 2025 3e-4",3e-04,0.000258326,TRUE
+"buffer p L90 2025 0.038",0.038,0.0375313,TRUE
+"B1x2 p L7 2025 7e-12",7e-12,6.55041e-12,TRUE
+"sim fixed-mean bias / SD 1.3",1.3,1.3397,TRUE
+"sim bias ~ 1/3 of 95% width",0.34,0.341761,TRUE
+"psi001 shift ~6 posterior SD",6,6.07866,TRUE
+"psi001 shift ~1.5 widths",1.5,1.54927,TRUE
+"z2=1.2 -> variance 17% low",17,16.6667,TRUE
+"z2=1.2 -> intervals 9% narrow",9,8.71291,TRUE
+"joint log score 0.44 -> 0.22 nats",0.22,0.22,TRUE
+"(D1) min SS 2.11",2.11,2.10942,TRUE
+"(D2) min dist 1.83",1.83,1.83098,TRUE
+"tab:spde CRPS 2024 siteAR1",0.5711,0.571119,TRUE
+"tab:spde RMSE 2024 siteAR1",1.028,1.02799,TRUE
+"tab:spde cov 2024 siteAR1",0.837,0.836601,TRUE
+"tab:spde LS 2024 siteAR1",3.04,3.03752,TRUE
+"tab:spde CRPS 2024 SPDE",0.5681,0.568064,TRUE
+"tab:spde RMSE 2024 SPDE",1.029,1.02925,TRUE
+"tab:spde cov 2024 SPDE",0.861,0.86093,TRUE
+"tab:spde LS 2024 SPDE",1.1,1.09777,TRUE
+"tab:spde CRPS 2024 STAR",0.563,0.563006,TRUE
+"tab:spde RMSE 2024 STAR",1.018,1.01826,TRUE
+"tab:spde cov 2024 STAR",0.86,0.860039,TRUE
+"tab:spde LS 2024 STAR",0.74,0.736345,TRUE
+"tab:spde CRPS 2025 siteAR1",0.5778,0.577814,TRUE
+"tab:spde RMSE 2025 siteAR1",1.037,1.03744,TRUE
+"tab:spde cov 2025 siteAR1",0.832,0.831872,TRUE
+"tab:spde LS 2025 siteAR1",3.09,3.08922,TRUE
+"tab:spde CRPS 2025 SPDE",0.5776,0.577566,TRUE
+"tab:spde RMSE 2025 SPDE",1.047,1.04694,TRUE
+"tab:spde cov 2025 SPDE",0.856,0.856289,TRUE
+"tab:spde LS 2025 SPDE",1.08,1.07996,TRUE
+"tab:spde CRPS 2025 STAR",0.5706,0.570554,TRUE
+"tab:spde RMSE 2025 STAR",1.031,1.03145,TRUE
+"tab:spde cov 2025 STAR",0.856,0.856396,TRUE
+"tab:spde LS 2025 STAR",0.72,0.716956,TRUE
+"spde rel 2025 1.2%",1.2,1.21403,TRUE
+"spde rel 2024 0.9%",0.9,0.890327,TRUE
+"spde p_holm L7",6e-07,5.69974e-07,TRUE
+"spde p_holm L30",8e-07,8.23413e-07,TRUE
+"spde p_holm L90",2e-06,1.52423e-06,TRUE
+"spde boot 2025 1e-4",1e-04,1e-04,TRUE
+"spde months STAR better 2025",11,11,TRUE
+"spde share days 62%",0.62,0.621918,TRUE
+"spde LS diff 0.36",0.36,0.363003,TRUE
+"spde LS 0.18 nats",0.18,0.181501,TRUE
+"SPDE z2 min 1.26",1.26,1.26493,TRUE
+"SPDE z2 max 1.50",1.5,1.49806,TRUE
+"STAR thin z2 min 1.04",1.04,1.04045,TRUE
+"STAR thin z2 max 1.58",1.58,1.58028,TRUE
+"STAR_2023 CRPS 2025",0.5636,0.563571,TRUE
+"STAR_2023 cov 2025",0.9,0.896192,TRUE
+"SPDE range 375",375,374.615,TRUE
+"SPDE rho .76",0.76,0.757234,TRUE
+"SPDE nugget sd .24",0.24,0.238831,TRUE
+"INLA mesh 1912",1912,1912,TRUE
+"coverage ~0.86 (60-day)",0.86,0.856396,TRUE
+"nobuffer band size B0",1,1,TRUE
+"nobuffer band size B1",20,20,TRUE
+"nobuffer band size B2_1",35,35,TRUE
+"nobuffer band size B2_2",92,92,TRUE
+"nobuffer band size B2_3",261,261,TRUE
+"nobuffer band size B2_4",897,897,TRUE
+"nobuffer band size B2_5",2987,2987,TRUE
+"n coef dkcov 190",190,190,TRUE
+"draws 200",200,200,TRUE
+"between-band corr 0.99",0.99,0.992686,TRUE
+"btw/cond sd min 0.7",0.7,0.667632,TRUE
+"btw/cond sd max 13",13,13.444,TRUE
+"inflation min 1.2 (phi0)",1.2,1.20239,TRUE
+"inflation max 13 (sigma_q)",13,13.4812,TRUE
+"inflation min excl phi0 2.3",2.3,2.3355,TRUE
+"inflation L90 max 33",33,32.8702,TRUE
+"comb q025 b100",-0.4559,-0.455902,TRUE
+"comb q975 b100",-0.4539,-0.453887,TRUE
+"comb q025 b010",-0.4876,-0.48759,TRUE
+"comb q975 b010",-0.4873,-0.487327,TRUE
+"comb q025 b110",0.2207,0.220693,TRUE
+"comb q975 b110",0.2217,0.221671,TRUE
+"comb q025 b001",0.6165,0.616501,TRUE
+"comb q975 b001",0.6243,0.624331,TRUE
+"comb q025 b101",0.0164,0.0163623,TRUE
+"comb q975 b101",0.018,0.0180486,TRUE
+"comb q025 b011",0.0066,0.00657565,TRUE
+"comb q975 b011",0.0082,0.00823714,TRUE
+"comb q025 b111",-0.0053,-0.00530752,TRUE
+"comb q975 b111",-0.0042,-0.00415221,TRUE
+"comb q025 phi0",0.642,0.642451,TRUE
+"comb q975 phi0",0.724,0.723882,TRUE
+"comb q025 sigma_q",0.00972,0.00972304,TRUE
+"comb q975 sigma_q",0.00996,0.00996116,TRUE
+"comb q025 kappa1",5.35,5.34814,TRUE
+"comb q975 kappa1",5.62,5.61735,TRUE
+"comb median b100",-0.4549,-0.454853,TRUE
+"comb median b010",-0.4875,-0.487477,TRUE
+"comb median b110",0.2212,0.221153,TRUE
+"comb median b001",0.6213,0.621314,TRUE
+"comb median b101",0.0172,0.0171935,TRUE
+"comb median b011",0.0074,0.00736283,TRUE
+"comb median b111",-0.0047,-0.00472534,TRUE
+"comb median phi0",0.683,0.682983,TRUE
+"comb median sigma_q",0.00978,0.00977764,TRUE
+"comb median kappa1",5.48,5.48484,TRUE
+"nickell 7-band fixed 0.6196",0.6196,0.619587,TRUE
+"nickell 7-band int 0.6208",0.6208,0.620783,TRUE
+"shift 5 cond sd",5,5.28202,TRUE
+"shift about half comb sd",0.5,0.589602,TRUE
+"multistart 20",20,20,TRUE
+"saturated 9",9,9,TRUE
+"reached max 11",11,11,TRUE
+"plateau ll gap min 1.4e5",140000,137763,TRUE
+"plateau ll gap max 2.2e6",2200000,2199230,TRUE
+"dispersed max Rhat 1.001",1.001,1.00095,TRUE
+"dispersed min ESS 7604",7604,7604.41,TRUE
+"dispersed vs table: endpoints differing",2,2,TRUE
+"dispersed vs table: max diff 1 unit",1,1,TRUE
+"dispersed psi111 q975 -0.0046",-0.0046,-0.00455235,TRUE
+"table psi111 q975 -0.0045",-0.0045,-0.0045481,TRUE
+"dispersed kappa1 q025 5.44",5.44,5.44455,TRUE
+"table kappa1 q025 5.45",5.45,5.44539,TRUE
+"season CRPS STAR winter",0.5706,0.570554,TRUE
+"season CRPS SPDE winter",0.5776,0.577566,TRUE
+"season rel winter",-1.2,-1.21403,TRUE
+"season LS STAR winter",0.72,0.716956,TRUE
+"season LS SPDE winter",1.08,1.07996,TRUE
+"season CRPS STAR spring",0.5749,0.574862,TRUE
+"season CRPS SPDE spring",0.5718,0.571846,TRUE
+"season rel spring",0.5,0.527518,TRUE
+"season LS STAR spring",0.88,0.878062,TRUE
+"season LS SPDE spring",1.31,1.31268,TRUE
+"season CRPS STAR summer",0.5819,0.581939,TRUE
+"season CRPS SPDE summer",0.5759,0.575873,TRUE
+"season rel summer",1.1,1.05339,TRUE
+"season LS STAR summer",0.86,0.863393,TRUE
+"season LS SPDE summer",1.3,1.30319,TRUE
+"season CRPS STAR autumn",0.5909,0.5909,TRUE
+"season CRPS SPDE autumn",0.5815,0.581457,TRUE
+"season rel autumn",1.6,1.62404,TRUE
+"season LS STAR autumn",0.75,0.753183,TRUE
+"season LS SPDE autumn",1.11,1.10822,TRUE
+"season p winter 2e-6",2e-06,1.64684e-06,TRUE
+"season p spring .27",0.27,0.269779,TRUE
+"season p summer .27",0.27,0.269779,TRUE
+"season p autumn 2e-5",2e-05,1.86382e-05,TRUE
+"2024 nonwinter rel min 1.3",1.3,1.26079,TRUE
+"2024 nonwinter rel max 1.6",1.6,1.56739,TRUE
+"2024 nonwinter p min .002",0.002,0.00207414,TRUE
+"2024 nonwinter p max .04",0.04,0.039442,TRUE
+"season LS diff min 0.36",0.36,0.355042,TRUE
+"season LS diff max 0.44",0.44,0.4398,TRUE
+"season cov STAR min .87",0.87,0.866607,TRUE
+"season cov STAR max .90",0.9,0.897972,TRUE
+"season cov SPDE min .89",0.89,0.890072,TRUE
+"season cov SPDE max .91",0.91,0.912677,TRUE
+"season fit hours min 2.7",2.7,2.68929,TRUE
+"season fit hours max 3.5",3.5,3.546,TRUE

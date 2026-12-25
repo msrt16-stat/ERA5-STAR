@@ -1,0 +1,81 @@
+%% =============================================================================
+%% Paper1 -- English manuscript for Spatial Statistics (Elsevier), elsarticle.
+%% Translated and restructured from paper/Paper1_v2.tex (Persian), 2026-12-19.
+%% Compile: xelatex main && xelatex main (or pdflatex).
+%% =============================================================================
+\documentclass[preprint,11pt,authoryear]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{graphicx}
+\graphicspath{{../paper/Images/}}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lineno}
+\usepackage{microtype}
+\usepackage{adjustbox}
+\setlength{\emergencystretch}{2.5em}
+\linenumbers
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\journal{Spatial Statistics}
+%% The elsarticle preprint footer ("Preprint submitted to ...") overlaps the corresponding-author footnote on
+%% page 1 when the front matter is long; the footer is not needed for submission, so it is removed.
+\makeatletter
+\def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Modelling large spatio-temporal data with an exact spectral likelihood on an auxiliary lattice}
+
+\author[tmu]{Ali Ansari}
+\author[tmu]{Mohsen Mohammadzadeh\corref{cor1}}
+\ead{mohsen\_m@modares.ac.ir}
+\author[tmu]{Kiomars Motarjem}
+\cortext[cor1]{Corresponding author.}
+\affiliation[tmu]{organization={Department of Statistics, Tarbiat Modares University},
+            city={Tehran},
+            country={Iran}}
+
+\input{abstract}
+
+\begin{keyword}
+spatio-temporal autoregression \sep discrete cosine transform \sep sufficient statistics \sep Gaussian Markov random field \sep probabilistic forecasting \sep spatial confounding \sep reanalysis
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec1_intro}
+\input{sec2_model}
+\input{sec3_inference}
+\input{sec4_sim}
+\input{sec5_era5}
+\input{sec6_discussion}
+
+\section*{Supplementary material}
+Supplementary Material associated with this article (Sections S1--S8, Tables S1--S3, Figures S1--S2) contains data details, the strict-exogeneity test, the full coefficient table, the one-stage posterior, sampler diagnostics, model checks, robustness analyses and details of the two additional checks and of the SPDE comparison.
+
+\section*{Data and code availability}
+\input{availability}
+
+\section*{CRediT authorship contribution statement}
+\input{credit}
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+\input{ai_declaration}
+
+\appendix
+\input{appendix}
+
+\input{refs}
+
+\end{document}

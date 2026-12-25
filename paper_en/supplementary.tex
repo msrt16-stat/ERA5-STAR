@@ -1,0 +1,169 @@
+%% =============================================================================
+%% Supplementary Material for Paper1 (Spatial Statistics). Cross-references to the
+%% main text use the xr package and need main.aux: compile main.tex first.
+%% tools/make_submission.py writes a copy with these references resolved.
+%% =============================================================================
+\documentclass[preprint,11pt,authoryear]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{graphicx}
+\graphicspath{{../paper/Images/}}
+\usepackage{booktabs}
+\usepackage{xr}
+\externaldocument[M-]{main}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{adjustbox}
+\setlength{\emergencystretch}{2.5em}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\makeatletter
+\def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Supplementary Material for\\[4pt] ``Modelling large spatio-temporal data with an exact spectral likelihood on an auxiliary lattice''}\\[10pt]
+Ali Ansari, Mohsen Mohammadzadeh and Kiomars Motarjem
+\end{center}
+
+\noindent This supplement contains diagnostic analyses and details referred to in the main text. Section, equation, table and figure numbers without the prefix S refer to the main text.
+
+\section{Data details}\label{s:data}
+We use ERA5 reanalysis data \citep{hersbach2020} on the regular $0.25^\circ$ output grid without spatial aggregation (the horizontal resolution of the ERA5 model itself is about 31\,km \citep{hersbach2020}, so the $0.25^\circ$ grid is the output grid of the product rather than its intrinsic resolution, which matters when interpreting small-scale dependence in $\mathcal{B}_2$). The \emph{study region} is part of central Europe ($5$--$25^\circ$E, $42$--$55^\circ$N; $81\times53=4293$ nodes). Since the reflecting boundary condition is an approximation at the true edge of the region and, in a preliminary analysis, nodes near the edge had the worst calibration, the model is fitted on a \emph{buffered lattice}: $2$--$28.75^\circ$E and $38.25$--$58.75^\circ$N, i.e.\ $m_1\times m_2=108\times83$ and $N=8964$ nodes (because of an unreadable chunk in the data store for the meridional wind component in the south-western corner, the western buffer is 12 nodes wide and the others 15). All forecast scores are computed only on the 4293 nodes of the study region, each of which is separated from the lattice boundary by at least 12 nodes (index distance at least 13, with distance 1 for boundary nodes) (Fig.~\ref{M-fig:spatial_temp}). For every day from 1 January 2019 to 31 December 2025 we averaged the 24 hourly values (00--23 UTC); for accumulated variables (precipitation and radiation) we used the values recorded at 01--23 UTC of the same day and 00 UTC of the next day, so that the accumulation window covers exactly that day. Hourly data from the ERA5 single-levels data set \citep{hersbach2018era5} were obtained from its ARCO version in the ECMWF data store and, for snow depth and soil moisture (absent from that store), from the CDS. In total 2557 days and about 22.9 million node-days are available per variable. The years 2019--2023 ($T=1826$ days, about 16.4 million node-days) are used for fitting and 2024 (366 days) and 2025 (365 days) are held out for forecast evaluation; 2024 was also used in choosing some model components (Section~\ref{M-sec:forecast25}).
+
+In the study region surface pressure has correlation $-0.98$ with elevation and a variance inflation factor of about 677 (Fig.~\ref{fig:pred_cor}); after removing it the largest variance inflation factor is $3.8$ (soil moisture). Pearson correlations of all candidate variables are shown in Fig.~\ref{fig:pred_cor}. In a preliminary analysis on the unbuffered region the spline seasonal trend improved the CRPS of all models by $2.5$ to $4.4$\% relative to three Fourier harmonics.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.75\textwidth]{Fig03_predictor_correlation_2019_2023}
+\caption{Pearson correlation matrix of 2\,m temperature and the candidate covariates over all node-days of 2019--2023 in the study region.}\label{fig:pred_cor}
+\end{figure}
+
+\paragraph{Spectral bands in physical units} For interpretation, the boundaries can be converted to wavelengths in grid steps, but only approximately: for a mode varying in one direction, $2-d=2-2\cos(2\pi/\ell)$ for a wavelength of $\ell$ steps, so the boundaries $0.05$, $0.138$, $0.381$, $1.05$ and $2.90$ correspond to about 28, 17, 10, 5.8 and 3.1 steps; for a mode varying equally in both directions they correspond to longer wavelengths, about 40, 24, 14, 8.5 and 4.9 steps, and $w=8$ is the chequerboard with a two-step wavelength in both directions. The grid step has no fixed physical length either: about 27.8\,km north--south, and east--west from about 21.9\,km at $38.25^\circ$N to 14.4\,km at $58.75^\circ$N; for example 28 steps are about 780\,km north--south and 400--610\,km east--west. Two modes with the same $w_j$ thus need not have the same physical scale, and ``scale'' and ``large-scale'' in this paper refer to grid frequency: $\mathcal{B}_1$ contains the smoothest non-constant patterns (one-dimensional wavelength above about 28 steps) and $\mathcal{B}_{2,1}$ to $\mathcal{B}_{2,5}$ progressively rougher ones. Because the boundaries are defined in grid steps, enlarging the region increases the number of modes per band while keeping the boundary wavelengths fixed.
+
+\section{Strict exogeneity test}\label{s:exog}
+Are the covariates strictly exogenous? To test this, the next-day values of the eight meteorological covariates, $\tilde{\boldsymbol{x}}_{t+1,j}$, were added to the within regression of each band in the three-band analysis ($\mathcal{B}_0$, $\mathcal{B}_1$ and all of $\mathcal{B}_2$); under strict exogeneity their coefficients are zero \citep[Sect.~10.7.1, p.~285]{Wooldridge2002}. The Wald statistic for these eight coefficients with Driscoll--Kraay covariance is very large in all three bands and at all three bandwidths (Table~\ref{tab:exog}). With about 16.4 million node-days, rejection is almost certain even for small deviations; the effect size is the share of the next-day values in the within residual sum of squares: 6.8\% in $\mathcal{B}_0$, 4.4\% in $\mathcal{B}_1$ and 1.1\% in $\mathcal{B}_2$. The violation of strict exogeneity is thus statistically certain but moderate in size and negligible at small scales. The individual coefficients of next-day values are not interpretable, because the covariates are persistent and their next-day values are highly collinear with the concurrent ones (e.g.\ in $\mathcal{B}_1$ adding them changes the concurrent soil-moisture coefficient from $-2.80$ to $-1.07$). Two mechanisms could explain the result: physical feedback (today's temperature affects tomorrow's evaporation, soil moisture and humidity) and daily averaging over 00--23 UTC, which lets conditions late on day $t$ (e.g.\ the passage of a front) also appear in the covariates of day $t+1$. This test does not favour the within estimator: with autocorrelated errors, feedback also violates contemporaneous exogeneity, and the within estimator estimates the contemporaneous linear projection coefficient rather than a ``structural'' coefficient; if the covariates are predetermined with respect to the innovation, the quasi-differenced estimators are consistent (Section~\ref{M-sec:twoways}). Our selection criterion is out-of-sample forecasting, and the message of this test is that none of the coefficients in Fig.~\ref{M-fig:coef} should be interpreted as a causal effect.
+
+\begin{table}[!ht]
+\centering
+\caption{Strict exogeneity test: Wald statistic for the next-day values of the eight meteorological covariates (8 degrees of freedom) in the within regression of each band (three-band analysis), with Driscoll--Kraay covariance and bandwidth $L$ days.}\label{tab:exog}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccc}
+\toprule
+Band & $L=7$ & $L=30$ & $L=90$\\
+\midrule
+$\mathcal{B}_0$ & $72.4\ (p=1.6\times10^{-12})$ & $67.7\ (p=1.4\times10^{-11})$ & $86.7\ (p=2.1\times10^{-15})$\\
+$\mathcal{B}_1$ & $662\ (p<10^{-100})$ & $523\ (p<10^{-100})$ & $504\ (p<10^{-100})$\\
+$\mathcal{B}_2$ & $836\ (p<10^{-100})$ & $738\ (p<10^{-100})$ & $781\ (p<10^{-100})$\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\section{Coefficients in seven bands}\label{s:beta}
+Table~\ref{tab:beta_full} gives the coefficients shown in Fig.~\ref{M-fig:coef} of the main text. The Driscoll--Kraay standard errors of the five dew-point coefficients in the sub-bands of $\mathcal{B}_2$ are large, $0.24$ to $0.32$. In the sub-bands the coefficient of solar radiation goes from $2.49$ and $1.94$ in $\mathcal{B}_0$ and $\mathcal{B}_1$ to $0.90$, $0.65$, $0.35$, $-0.24$ and $-2.00$ in the sub-bands, and that of soil moisture from $-2.80$ in $\mathcal{B}_1$ to $-0.72$ at the smallest scale. A plausible explanation for the pattern of mean sea-level pressure is that over high terrain this variable is extrapolated from surface pressure with an assumption about temperature and is therefore, at small scales, itself a function of temperature and elevation; the large negative coefficient of solar radiation in the roughest sub-band ($w\geq2.9$; one-dimensional wavelength below about 3 steps) may reflect small-scale patterns of terrain and cloud. These hypotheses are not tested here and, as shown below, none of these coefficients is a causal effect. In the three-band analysis the median absolute standardised difference on all of $\mathcal{B}_2$ was $1.21$, falling to $0.30$--$0.60$ in the sub-bands; finer splitting thus halves to quarters the difference at small scales without removing it.
+
+\begin{table}[!ht]
+\centering
+\caption{Coefficients of the meteorological covariates ($^\circ$C per standard deviation) in seven bands (Fig.~\ref{M-fig:coef}). For each covariate, first row: two-stage estimate (main model) with Driscoll--Kraay standard error ($L=30$ days) in parentheses; second row: maximum likelihood estimate of the one-stage model. The grid-frequency range $w$ of each band is given in the header.}\label{tab:beta_full}
+\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccc}
+\toprule
+Covariate & $\mathcal{B}_0$ & $\mathcal{B}_1$ ($<0.05$) & $\mathcal{B}_{2,1}$ ($0.05$--$0.14$) & $\mathcal{B}_{2,2}$ ($0.14$--$0.38$) & $\mathcal{B}_{2,3}$ ($0.38$--$1.05$) & $\mathcal{B}_{2,4}$ ($1.05$--$2.9$) & $\mathcal{B}_{2,5}$ ($2.9$--$8$)\\
+\midrule
+Dew point & $6.13\,(0.06)$ & $5.60\,(0.09)$ & $2.08\,(0.24)$ & $1.35\,(0.27)$ & $0.94\,(0.29)$ & $0.78\,(0.32)$ & $0.46\,(0.25)$\\
+ & $5.85$ & $3.48$ & $1.53$ & $1.02$ & $0.62$ & $0.44$ & $0.49$\\[2pt]
+Mean sea-level pressure & $0.01\,(0.03)$ & $-0.10\,(0.03)$ & $-3.15\,(0.10)$ & $-4.48\,(0.11)$ & $-5.88\,(0.12)$ & $-7.48\,(0.17)$ & $-7.66\,(0.16)$\\
+ & $-0.05$ & $-0.88$ & $-3.56$ & $-4.86$ & $-6.03$ & $-7.02$ & $-6.78$\\[2pt]
+Wind speed & $0.70\,(0.05)$ & $0.47\,(0.02)$ & $0.15\,(0.01)$ & $0.08\,(0.010)$ & $0.05\,(0.009)$ & $0.01\,(0.01)$ & $-0.04\,(0.02)$\\
+ & $0.51$ & $0.17$ & $0.06$ & $0.02$ & $-0.03$ & $-0.10$ & $-0.15$\\[2pt]
+Cloud cover & $-0.36\,(0.08)$ & $-0.14\,(0.03)$ & $0.14\,(0.01)$ & $0.13\,(0.01)$ & $0.03\,(0.02)$ & $-0.10\,(0.01)$ & $0.00\,(0.010)$\\
+ & $-0.28$ & $0.00$ & $0.12$ & $0.11$ & $0.04$ & $-0.02$ & $0.01$\\[2pt]
+Solar radiation & $2.49\,(0.24)$ & $1.94\,(0.06)$ & $0.90\,(0.03)$ & $0.65\,(0.02)$ & $0.35\,(0.02)$ & $-0.24\,(0.07)$ & $-2.00\,(0.24)$\\
+ & $1.64$ & $1.19$ & $0.70$ & $0.49$ & $0.32$ & $0.12$ & $-0.12$\\[2pt]
+Precipitation & $0.29\,(0.10)$ & $0.02\,(0.02)$ & $-0.05\,(0.007)$ & $0.01\,(0.006)$ & $0.00\,(0.004)$ & $-0.03\,(0.003)$ & $-0.03\,(0.003)$\\
+ & $0.01$ & $-0.11$ & $-0.08$ & $-0.03$ & $-0.03$ & $-0.04$ & $-0.03$\\[2pt]
+Soil moisture & $-2.56\,(0.24)$ & $-2.80\,(0.12)$ & $-1.64\,(0.06)$ & $-1.34\,(0.06)$ & $-1.17\,(0.06)$ & $-1.01\,(0.05)$ & $-0.72\,(0.04)$\\
+ & $-3.34$ & $-2.47$ & $-1.33$ & $-1.06$ & $-0.88$ & $-0.76$ & $-0.52$\\[2pt]
+Snow depth & $-1.01\,(0.22)$ & $-0.45\,(0.06)$ & $-0.08\,(0.02)$ & $-0.10\,(0.01)$ & $-0.10\,(0.01)$ & $-0.07\,(0.007)$ & $-0.03\,(0.004)$\\
+ & $-1.44$ & $-0.38$ & $-0.13$ & $-0.12$ & $-0.12$ & $-0.08$ & $-0.04$\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+
+\section{Posterior sampling details, multimodality and dispersed starts}\label{s:mcmc}
+The one-stage model plays only a diagnostic role in this paper; for it, in the three-band analysis, four chains of 20\,000 iterations (10\,000 burn-in) were run (the first from the maximum likelihood estimate and the other three from small random perturbations of it, so for this diagnostic model $\hat R$ cannot reveal multimodality or slow convergence from distant starting points; the check below was done for the main model only), and for the seven-band one-stage model only the maximum likelihood estimate was computed. The four chains ran in parallel on a laptop with an Intel Core Ultra 5 225U processor (one core per chain) and each took about 186 minutes; post-burn-in acceptance rates of the two blocks were $0.22$ to $0.25$. The maximum $\hat R$ over all parameters and coefficients was $1.010$ and the minimum effective sample size 1309; trace plots (Fig.~\ref{fig:trace}) show good mixing and no trend. The posterior summaries of this model are in Table~\ref{tab:onestage}.
+
+\begin{table}[!ht]
+\centering
+\caption{One-stage model (three-band analysis, diagnostic; coefficients, means and STAR parameters in one likelihood): posterior median and 95\% credible interval of the dependence parameters ($108\times83$ lattice, 2019--2023, four chains). Compare the main model in Table~\ref{M-tab:star_params}.}\label{tab:onestage}
+\small
+\begin{tabular}{lc}
+\toprule
+Parameter & One-stage model\\
+\midrule
+$\psi_{100}$ (north--south, $\boldsymbol{\Lambda}$) & $-0.4563\ (-0.4564,\,-0.4562)$\\
+$\psi_{010}$ (east--west, $\boldsymbol{\Lambda}$) & $-0.4885\ (-0.4886,\,-0.4885)$\\
+$\psi_{110}$ (diagonal, $\boldsymbol{\Lambda}$) & $0.2224\ (0.2224,\,0.2225)$\\
+$\psi_{001}$ (autoregressive) & $0.6379\ (0.6375,\,0.6384)$\\
+$\psi_{101}$ (north--south, $\boldsymbol{\Phi}$) & $0.0156\ (0.0153,\,0.0160)$\\
+$\psi_{011}$ (east--west, $\boldsymbol{\Phi}$) & $0.0067\ (0.0064,\,0.0070)$\\
+$\psi_{111}$ (diagonal, $\boldsymbol{\Phi}$) & $-0.0018\ (-0.0020,\,-0.0015)$\\
+$\phi_0$ (constant mode) & $0.755\ (0.721,\,0.787)$\\
+$\sigma_q^2$ & $0.00957\ (0.00956,\,0.00958)$\\
+$\kappa_1$ & $4.16\ (4.11,\,4.20)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.9\textwidth]{Fig04_traces_multiyear}
+\caption{Trace plots of the dependence parameters of the three-band one-stage model for four chains after discarding 10\,000 burn-in iterations.}\label{fig:trace}
+\end{figure}
+
+\paragraph{Multimodality and dispersed starts (main model)} Maximum likelihood was started from 20 dispersed points (corner parameters drawn from their priors, $\log\lambda_0$ and $\log\sigma_q^2$ shifted by up to $\pm5$ and $\pm3$, $\log\kappa_1\sim N(0,2^2)$). Eleven runs reached the same maximum (log-likelihood within $10^{-8}$, parameters within $2\times10^{-6}$). The other nine stopped on flat regions of the parametrisation where a corner of $\boldsymbol{\Phi}$ or $\phi_0$ is $\pm1$ to machine precision, so the gradient with respect to the unconstrained parameter vanishes; their log-likelihood was $1.4\times10^5$ to $2.2\times10^6$ units lower, and restarted from the same point with the saturated components set to $\pm1$ on the unconstrained scale, all nine reached the same maximum. Four chains of 100\,000 iterations started 100 posterior standard deviations from the mode in each parameter (on the unconstrained scale, random signs) (log posterior $8\times10^4$ to $1.9\times10^5$ units below the mode) gave maximum $\hat R$ $1.001$, minimum effective sample size 7604, and medians and 95\% intervals equal to those of the main-model column of Table~\ref{M-tab:star_params} at the printed precision, except for two interval end-points that differ by one unit in the last digit (upper limit of $\psi_{111}$: $-0.0046$ instead of $-0.0045$; lower limit of $\kappa_1$: $5.44$ instead of $5.45$). We found no second mode; this is evidence, not a proof of unimodality. Far from the mode the initial proposal covariance must be on the scale of the posterior: with the default $10^{-6}\boldsymbol{I}$ three of four chains started at prior draws never accepted a move in block 1, because the adaptive covariance was estimated from a stuck history.
+
+\section{Dynamic misspecification and measurement error}\label{s:dyn}
+\paragraph{Dynamic misspecification} The AR(1) assumption for each mode is not fully consistent with the data. The lag-one autocorrelation of the one-step innovations of the main model on the training data, in the median per band, is $0.11$ in $\mathcal{B}_0$ (and $-0.15$ at lag two, i.e.\ AR(2)-like behaviour), $-0.15$ in $\mathcal{B}_1$ and between $-0.03$ and $-0.07$ in the sub-bands of $\mathcal{B}_2$, and slightly positive at lag seven in the sub-bands ($0.04$ to $0.05$). A free AR(1) coefficient for each mode is, in the median, about $0.15$ smaller than the model's $\phi_j$ in $\mathcal{B}_1$, because the nine-point stencil keeps $\phi_j$ in the narrow range above for all modes. A cheap fix that preserves the exact decomposition, a separate multiplier for $\phi_j$ in $\mathcal{B}_1$ analogous to $\kappa_1$, is not explored here.
+
+\paragraph{Measurement error} To check the assumption $\sigma_e^2=0$, the exact likelihood of the three-band main model with $\sigma_e^2>0$ was computed with the spectral Kalman filter (Proposition~\ref{M-prop:spectral}). With the STAR parameters at their $\sigma_e^2=0$ estimates, the likelihood decreases almost linearly as $\sigma_e^2$ increases (by about 184 units at $\sigma_e^2\approx8\times10^{-7}$ and 1362 at $6\times10^{-6}$), so its derivative with respect to $\sigma_e^2$ at zero is strongly negative. Since the estimates of the other parameters are an interior stationary point, the same derivative applies to the profile likelihood (envelope theorem), so $\sigma_e^2=0$ is at least a local maximum on the boundary. Moreover, for $\sigma_e^2\in\{10^{-5},10^{-4},10^{-3},10^{-2}\}$, re-optimising the innovation scale and the transition coefficients (holding the $\boldsymbol{\Lambda}$ stencil, $\kappa_1$, $\phi_0$ and $\lambda_0$ at their $\sigma_e^2=0$ values; these are the parameters for which measurement error could substitute), the likelihood remained $2.2\times10^3$ to $2.4\times10^6$ units below that at $\sigma_e^2=0$. An unconstrained simultaneous optimisation of all parameters moved to the degenerate region $\phi_0\to-1$, and its result, whose likelihood was about 1700 units lower, was discarded. The evidence is therefore consistent with $\hat\sigma_e^2=0$, although a global optimum has not been proved.
+
+\section{Test size and QD1 robustness}\label{s:qd1}
+\paragraph{Size of the tests} Because the daily loss-difference series have persistent temporal dependence beyond one week (including seasonality), the Diebold--Mariano test with a bandwidth large relative to the 366-day test period has actual size above nominal; we therefore also report circular block bootstrap $p$-values (30-day blocks, 19\,999 replicates). This bootstrap is not a full remedy, because the block bootstrap of the unstandardised mean is roughly equivalent to a Diebold--Mariano test with bandwidth equal to the block length. We regard the bootstrap as a check of the normal approximation, not a size correction, and consider a result strong only if it is significant under all these tests and well below $0.05$. In a preliminary analysis on the unbuffered region, STAR was about 1\% worse and the deficit was confined to nodes near the boundary; with the buffer it disappeared (on the 4134 nodes at index distance at least 16 from the boundary: $0.5561$ versus $0.5568$).
+
+\paragraph{Robustness check: equally weighted quasi-differenced estimator} The QD1 estimator (Section~\ref{M-sec:twoways}), which minimises the in-sample one-step mean squared error, was fitted with STAR (three iterations between coefficient estimation and maximum likelihood for the STAR parameters). In sample, QD1 with iterated coefficient and STAR estimation reduced the mean squared error from $1.038$ to $0.977$ (5.9\%) (Table~\ref{M-tab:origin} shows the same estimator with the $\phi_j$ of the main model), but on 2024 the improvement was negligible and not significant (CRPS $0.5547$ versus $0.5558$, bootstrap $p=0.85$) and its 90\% coverage fell to $0.88$; in the three-band analysis the result was similar ($0.5573$ versus $0.5579$, $p=0.92$). The in-sample gain did not transfer out of sample, and the within estimator was retained for the main model; we have not investigated why.
+
+
+\section{Details of the two additional checks}\label{s:checks}
+After the main model was fixed, two further checks were run; neither result changes the main model. For both, the main model was refitted with the same code and reproduced the scores of Table~\ref{M-tab:scores} to $5\times10^{-10}$. The tests are the Diebold--Mariano and block-bootstrap tests of Section~\ref{M-sec:forecast24}.
+
+(1) \emph{Net effect of the buffer.} The main model was fitted to the same data cropped to the study region ($81\times53$, no buffer); since the band boundaries are fixed in grid steps, the bands cover the same scales with fewer modes. The whole two-stage procedure was repeated on the cropped lattice: the DCT basis of the $81\times53$ lattice, the same band boundaries in $w$ (giving 1, 20, 35, 92, 261, 897 and 2987 modes instead of 1, 41, 69, 186, 540, 1864 and 6263), mode-specific means for all non-constant modes, the band coefficients re-estimated by the within estimator, and the STAR parameters (with $\kappa_1$ on $\mathcal{B}_1$) re-estimated by maximum likelihood; covariates, training period and evaluation nodes were the same. Without the buffer the CRPS of the main model in 2024 and 2025 is $0.5692$ and $0.5735$; the buffer thus reduces it by 2.4 and 1.8\% ($p=5\times10^{-6}$, $0.0013$ and $0.012$ in 2024 and $3\times10^{-4}$, $0.011$ and $0.038$ in 2025 at bandwidths 7, 30 and 90 days; bootstrap $p=0.0013$ and $0.013$). About half of this gain comes from the mean model: with the same mean, site AR(1) also improves by 1.3 and 1.0\% with the buffer. The rest comes from the STAR structure: without the buffer STAR is 1.0 and 1.2\% worse than site AR(1) (bootstrap $p<10^{-4}$), whereas with the buffer they do not differ significantly. The buffer does not remove the calibration heterogeneity: without it the mean $z^2$ of the main model in 2024 rises from about $0.63$ at the edge of the study region to $1.1$--$1.3$ at 14 nodes or more inside it, and with it from about $0.80$ to about $1.2$; the 90\% coverage without the buffer is $0.92$.
+
+(2) \emph{Out-of-sample split of $\mathcal{B}_1$.} As in the diagnostic analysis of Section~\ref{M-sec:coef}, $\mathcal{B}_1$ was split into two sub-bands (6 and 35 modes) with separate coefficients and STAR was refitted on the new residuals ($\kappa_1$ still on all of $\mathcal{B}_1$; 29 more coefficients). Because 2024 had been used in choosing model components, we report 2025 as the test year. This model reduces the 2025 CRPS from $0.5632$ to $0.5435$, i.e.\ by 3.5\% ($p=7\times10^{-12}$, $8.8\times10^{-6}$ and $4.4\times10^{-4}$ at bandwidths 7, 30 and 90 days; bootstrap $p<10^{-4}$), and the RMSE from $1.020$ to $0.984$; in 2024, which is not an independent test of this choice, the reduction is 3.2\%. This gain is ten times that of splitting $\mathcal{B}_2$ into five sub-bands. Calibration, however, worsens: $\kappa_1$ falls from $5.50$ to $4.36$, the predictive variance decreases more than the observed error, and the 90\% coverage in 2025 falls from $0.897$ to $0.880$ (mean $z^2$ in 2024 at 14 nodes or more from the edge of the study region $1.25$ to $1.37$). Coefficient heterogeneity at the largest scales is thus the main source of the remaining error of the mean model, and splitting $\mathcal{B}_1$ is recommended for future applications, together with a way to correct calibration. We have not changed the main model (see the boundary between prior and posterior decisions in Section~\ref{M-sec:forecast25}).
+
+\section{SPDE comparison: design, priors and costs}\label{s:spde}
+The data subset, models, criteria and decision rule were written down before fitting, and deviations from that plan were also recorded before any score was computed. Fitting INLA to a full year was not possible on the available computer (15.5\,GB of memory): a 60-day fit took $2.9$ hours and $12.7$\,GB, and extrapolation to 365 days gave about 77\,GB. These costs, and the cost comparison below, refer to the 60-day window on the thinned lattice (2214 nodes); the STAR main model of the previous sections was trained on the full lattice (8964 nodes) over all of 2019--2023 (1826 days), where the cost of a likelihood evaluation does not depend on the number of days (Section~\ref{M-sec:suffstat}). All three models were therefore trained on the same first 60 days of 2023: STAR and site AR(1) by maximum likelihood (STAR in under a second), and SPDE with the INLA mode of the hyperparameters (range 375\,km, $\rho=0.76$, noise standard deviation $0.24$). All three then produced one-step forecasts for 2024 and 2025 with fixed parameters; for SPDE these were computed with an exact Kalman filter in the space of mesh vertices. The pre-specified primary criterion was the 2025 CRPS.
+
+With the hyperparameter mode of another INLA run the difference is unchanged to four decimal places. Two exploratory checks that were not pre-specified show that the advantage does not come from a few days: STAR is better in 11 of the 12 months of 2025 and on 62\% of days.
+
+\paragraph{Seasonal extension} This extension was not part of the original plan; its design, its reporting rule (the advantage of STAR may be called robust across seasons only if it is significant after Holm correction over the four windows at all three bandwidths in every window) and the commitment to report all windows were recorded before any of the three new INLA fits was run. The windows were spring (1~April--30~May), summer (1~July--29~August) and autumn (1~October--29~November). In 2024 (not part of the rule) SPDE is better with all three non-winter windows, by 1.3\% to 1.6\% (unadjusted $p=0.002$ to $0.04$ at $L=30$). With non-winter training the 90\% coverage of STAR (0.87 to 0.90) was lower than that of SPDE (0.89 to 0.91); we have not investigated the cause further.
+
+
+\begin{thebibliography}{9}
+\bibitem[{Hersbach et~al.(2018)}]{hersbach2018era5}
+Hersbach, H., Bell, B., Berrisford, P., Biavati, G., Hor\'anyi, A., Mu\~noz Sabater, J., Nicolas, J., Peubey, C., Radu, R., Rozum, I., Schepers, D., Simmons, A., Soci, C., Dee, D. and Th\'epaut, J.-N. (2018), ERA5 hourly data on single levels from 1940 to present, Copernicus Climate Change Service (C3S) Climate Data Store (CDS), DOI: 10.24381/cds.adbb2d47.
+
+\bibitem[{Hersbach et~al.(2020)}]{hersbach2020}
+Hersbach, H., Bell, B., Berrisford, P., Hirahara, S., Hor\'anyi, A., Mu\~noz-Sabater, J., Nicolas, J., Peubey, C., Radu, R., Schepers, D., et al. (2020), The ERA5 Global Reanalysis, \textit{Quarterly Journal of the Royal Meteorological Society}, \textbf{146}(730), 1999--2049.
+
+\bibitem[{Wooldridge(2002)}]{Wooldridge2002}
+Wooldridge, J. M. (2002), \textit{Econometric Analysis of Cross Section and Panel Data}, MIT Press, Cambridge, MA.
+\end{thebibliography}
+\end{document}

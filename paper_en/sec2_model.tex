@@ -1,0 +1,188 @@
+\section{Modelling large spatio-temporal data on a lattice}\label{sec:model}
+
+\subsection{Hierarchical structure}
+Consider the spatio-temporal random field
+\[
+Y(s,t)=\mu(s,t)+Z(s,t)+e(s,t),\qquad e(s,t)\sim N(0,\sigma_e^2),
+\]
+where $\mu(s,t)$ is a spatio-temporal trend (Section~\ref{sec:mean}), $Z(s,t)$ a latent field and $e(s,t)$ independent error. We define a regular lattice $W$ with $m_1\times m_2$ nodes on the region; the index $k=1,\ldots,m_1$ runs along longitude (west--east), $\ell=1,\ldots,m_2$ along latitude (south--north), and $N=m_1m_2$. The field $Z$ is approximated at the nodes by latent variables $U_{k,\ell,t}$ \citep{Park2012}. In our application the observation locations are the nodes of the regular ERA5 grid and $Z(s_i,t)=U_{k(i),\ell(i),t}$. With $\vec{U}_t=(U_{1,1,t},\ldots,U_{1,m_2,t},U_{2,1,t},\ldots,U_{m_1,m_2,t})^T$ ($\ell$ varying fastest) and an $N\times p$ design matrix $\boldsymbol{X}_t$,
+\begin{equation}\label{eq:full}
+\boldsymbol{Y}_t=\boldsymbol{X}_t\boldsymbol{\beta}+\vec{U}_t+\boldsymbol{\varepsilon}_t,\qquad
+\boldsymbol{\varepsilon}_t\sim N(\mathbf{0},\sigma_e^2\boldsymbol{I}_N),\qquad t=1,\ldots,T.
+\end{equation}
+Our data comprise $NT=8964\times1826\approx16.4$ million observations per variable. Any method requiring an $NT\times NT$ covariance or precision matrix is infeasible, and a sparse Cholesky factorisation of $N\times N$ matrices at every time step is costly within an MCMC algorithm with tens of thousands of iterations. The aim of this section is a model whose likelihood is computed exactly at a cost that does not depend on $T$.
+
+\paragraph{The assumption $\sigma_e^2=0$} Reanalysis data are the output of an assimilating numerical model and have no independent node-level measurement error; we therefore set $\sigma_e^2=0$ in the main analysis and check this assumption with the exact likelihood for $\sigma_e^2>0$ in Section~\ref{sec:post}. In this case the latent field equals the regression residual, $\vec{U}_t=\boldsymbol{Y}_t-\boldsymbol{X}_t\boldsymbol{\beta}$, and the model becomes a regression with STAR errors. Proposition~\ref{prop:spectral} holds for $\sigma_e^2\geq0$, whereas the sufficient-statistic result (Proposition~\ref{prop:suffstat}) is exact only for $\sigma_e^2=0$.
+
+\subsection{STAR model with reflecting boundary conditions}\label{sec:gmrf}
+The latent field evolves according to the first-order spatio-temporal autoregressive (STAR) model
+\begin{equation}\label{eq:star}
+\vec{U}_t=\boldsymbol{\Phi}(\boldsymbol{\psi})\vec{U}_{t-1}+\vec{\boldsymbol{\zeta}}_t,\qquad
+\vec{\boldsymbol{\zeta}}_t\sim N\!\left(\mathbf{0},\sigma_q^2\boldsymbol{\Lambda}(\boldsymbol{\psi})^{-1}\right),\qquad t=2,\ldots,T,
+\end{equation}
+with time-constant parameters. In this \emph{base model} the innovation is a GMRF with precision $\sigma_q^{-2}\boldsymbol{\Lambda}$ on a nine-point graph and $\boldsymbol{\Phi}$ is a local nine-point transition operator ($\boldsymbol{\Lambda}^{-1}$ is defined for $\boldsymbol{\psi}\in\mathcal{A}$ below); the final model, Eq.~\eqref{eq:starfinal}, adds low-rank spectral corrections and never inverts a singular matrix.
+
+\paragraph{Adjacency with reflecting boundaries} For $m\geq2$ let $\boldsymbol{S}_m$ be the one-dimensional adjacency matrix with reflecting (Neumann) boundary conditions,
+\[
+\boldsymbol{S}_m=\begin{pmatrix}
+1 & 1 & 0 & \cdots & 0\\
+1 & 0 & 1 & \ddots & \vdots\\
+0 & \ddots & \ddots & \ddots & 0\\
+\vdots & \ddots & 1 & 0 & 1\\
+0 & \cdots & 0 & 1 & 1
+\end{pmatrix}_{m\times m},
+\]
+that is, $(\boldsymbol{S}_m\boldsymbol{v})_i=v_{i-1}+v_{i+1}$ with $v_0=v_1$ and $v_{m+1}=v_m$ (zero flux); unlike periodic boundaries, opposite sides of the region are not connected. The structure matrices are built with Kronecker products:
+\begin{equation}\label{eq:kron}
+\begin{aligned}
+\boldsymbol{\Lambda}(\boldsymbol{\psi})&=\boldsymbol{I}_N+\psi_{100}\,\boldsymbol{I}_{m_1}\otimes\boldsymbol{S}_{m_2}+\psi_{010}\,\boldsymbol{S}_{m_1}\otimes\boldsymbol{I}_{m_2}\\
+&\quad+\psi_{110}\,\boldsymbol{S}_{m_1}\otimes\boldsymbol{S}_{m_2},\\
+\boldsymbol{\Phi}(\boldsymbol{\psi})&=\psi_{001}\,\boldsymbol{I}_N+\psi_{101}\,\boldsymbol{I}_{m_1}\otimes\boldsymbol{S}_{m_2}+\psi_{011}\,\boldsymbol{S}_{m_1}\otimes\boldsymbol{I}_{m_2}\\
+&\quad+\psi_{111}\,\boldsymbol{S}_{m_1}\otimes\boldsymbol{S}_{m_2}.
+\end{aligned}
+\end{equation}
+In $\psi_{abc}$, $a=1$ denotes a shift along $\ell$ (north--south), $b=1$ a shift along $k$ (east--west) and $c$ the time lag. At interior nodes the nine-point stencils (rows $k-1,k,k+1$, columns $\ell-1,\ell,\ell+1$) are
+\[
+\boldsymbol{\Lambda}:\ \begin{bmatrix}\psi_{110}&\psi_{010}&\psi_{110}\\ \psi_{100}&1&\psi_{100}\\ \psi_{110}&\psi_{010}&\psi_{110}\end{bmatrix},\qquad
+\boldsymbol{\Phi}:\ \begin{bmatrix}\psi_{111}&\psi_{011}&\psi_{111}\\ \psi_{101}&\psi_{001}&\psi_{101}\\ \psi_{111}&\psi_{011}&\psi_{111}\end{bmatrix}.
+\]
+
+\paragraph{Eigenvalues and admissible region} By Lemma~\ref{lem:basis} below, the eigenvalues of $\boldsymbol{S}_m$ are $d_g=2\cos(\pi g/m)$, $g=0,\ldots,m-1$, and all terms in \eqref{eq:kron} share eigenvectors. With $d_{1,g}$ and $d_{2,h}$ the eigenvalues of $\boldsymbol{S}_{m_1}$ and $\boldsymbol{S}_{m_2}$,
+\begin{equation}\label{eq:eig}
+\begin{aligned}
+\lambda_{gh}&=1+\psi_{100}\,d_{2,h}+\psi_{010}\,d_{1,g}+\psi_{110}\,d_{1,g}d_{2,h},\\
+\phi_{gh}&=\psi_{001}+\psi_{101}\,d_{2,h}+\psi_{011}\,d_{1,g}+\psi_{111}\,d_{1,g}d_{2,h}.
+\end{aligned}
+\end{equation}
+For the mode $j$ with index pair $(g,h)$ (Section~\ref{sec:spectral}) we write $\lambda_j=\lambda_{gh}$ and $\phi_j=\phi_{gh}$. A valid precision matrix requires $\min_{g,h}\lambda_{gh}>0$ and stationarity requires $\max_{g,h}|\phi_{gh}|<1$. Write $\lambda(d_1,d_2)$ and $\phi(d_1,d_2)$ for the right-hand sides of \eqref{eq:eig} as functions of $(d_1,d_2)\in[-2,2]^2$. Both are bilinear and attain their extrema at the corners, so
+\begin{equation}\label{eq:region}
+\mathcal{A}=\Big\{\boldsymbol{\psi}:\ \lambda(\delta_1,\delta_2)>0,\ \ |\phi(\delta_1,\delta_2)|<1\ \ \text{for all}\ \delta_1,\delta_2\in\{-2,2\}\Big\}
+\end{equation}
+is sufficient for the base model to be proper and stationary (slightly conservative, since $d_g\in(-2,2]$, and necessary in the limit $m_1,m_2\to\infty$).
+
+\paragraph{Intrinsic field and separate constant mode} The constant vector $\mathbf{1}_N$ is an eigenvector of $\boldsymbol{\Lambda}$ with eigenvalue $\lambda_{00}=1+2\psi_{100}+2\psi_{010}+4\psi_{110}$. In preliminary fits the estimate of $\lambda_{00}$ reached the boundary at zero, suggesting that a single stencil cannot explain both the variation of the domain mean and the spatial patterns. The final model is therefore defined as follows. (i) $\lambda_{00}=0$, that is, on the subspace orthogonal to $\mathbf{1}_N$ the field is a first-order intrinsic GMRF \citep{rue2005}. Since $d_{1,0}=d_{2,0}=2$, the constant mode $j_0$ corresponds to the corner $(2,2)$ and $\lambda_{00}=\lambda(2,2)$; the condition $\lambda(2,2)>0$ in $\mathcal{A}$ is incompatible with this constraint, and the admissible region of the final model is
+\begin{equation}\label{eq:region0}
+\begin{aligned}
+\mathcal{A}_0=\Big\{\boldsymbol{\psi}:\ &\lambda(2,2)=0,\ \ \lambda(a,b)>0\ \text{at the other three corners},\\
+&|\phi(\delta_1,\delta_2)|<1\ \text{for all}\ \delta_1,\delta_2\in\{-2,2\}\Big\}.
+\end{aligned}
+\end{equation}
+In this region $\lambda_j>0$ for every mode $j\neq j_0$: the value of a bilinear function at $(d_1,d_2)$ is a weighted mean of its corner values, the corner $(\delta_1,\delta_2)$ having weight $\tfrac1{16}(2+\tfrac{\delta_1}2d_1)(2+\tfrac{\delta_2}2d_2)\geq0$ (the weights sum to one), and since $d_g\in(-2,2]$ with $d_g=2$ only for $g=0$, for every $(g,h)\neq(0,0)$ at least one of the other three corners has positive weight. (ii) The constant mode, i.e.\ the daily domain mean $\bar U_t=N^{-1}\mathbf{1}_N^T\vec{U}_t$, follows its own AR(1) process with coefficient $\phi_0$ and innovation variance $\sigma_q^2/(N\lambda_0)$. (iii) For very smooth spatial modes (the set $\mathcal{B}_1$ of Section~\ref{sec:mean}) the innovation variance is multiplied by $\kappa_1>0$. In matrix form, $\boldsymbol{\Lambda}$ and $\boldsymbol{\Phi}$ in \eqref{eq:star} are replaced by
+\[
+\tilde{\boldsymbol{\Lambda}}=\boldsymbol{\Lambda}+\lambda_0\tfrac1N\mathbf{1}\mathbf{1}^T+(\kappa_1^{-1}-1)\textstyle\sum_{j\in\mathcal{B}_1}\lambda_j\boldsymbol{E}_{\cdot j}\boldsymbol{E}_{\cdot j}^T,\qquad
+\tilde{\boldsymbol{\Phi}}=\boldsymbol{\Phi}+(\phi_0-\phi_{00})\tfrac1N\mathbf{1}\mathbf{1}^T,
+\]
+where $\boldsymbol{E}_{\cdot j}$ denotes the $j$th column of the eigenbasis $\boldsymbol{E}$ of Section~\ref{sec:spectral}; the final model is
+\begin{equation}\label{eq:starfinal}
+\vec{U}_t=\tilde{\boldsymbol{\Phi}}\vec{U}_{t-1}+\vec{\boldsymbol{\zeta}}_t,\qquad \operatorname{Var}(\vec{\boldsymbol{\zeta}}_t)=\sigma_q^2\tilde{\boldsymbol{\Lambda}}^{-1},\qquad t=2,\ldots,T.
+\end{equation}
+These corrections have low rank (42 of $N=8964$ dimensions on the lattice of Section~\ref{sec:era5}) but are dense in node space, so the final model is not a GMRF on the nine-point graph; we reserve the term GMRF for its local base and call the final model ``STAR with nine-point base operators plus low-rank spectral corrections''. What is preserved is diagonalisation: the corrections are defined through the common eigenvectors of $\boldsymbol{\Lambda}$ and $\boldsymbol{\Phi}$, so all computations remain in the spectral domain at no extra cost. The eigenvalues of $\tilde{\boldsymbol{\Lambda}}$, denoted $\tilde\lambda_j$, equal $\lambda_0$ for $j_0$, $\lambda_j/\kappa_1$ for $j\in\mathcal{B}_1$ and $\lambda_j$ otherwise, and those of $\tilde{\boldsymbol{\Phi}}$ equal $\phi_0$ for $j_0$ and $\phi_j$ otherwise. Hence for $\boldsymbol{\psi}\in\mathcal{A}_0$, $\lambda_0>0$, $\kappa_1>0$ and $|\phi_0|<1$, $\tilde{\boldsymbol{\Lambda}}\succ0$ and $\boldsymbol{I}-\tilde{\boldsymbol{\Phi}}^2\succ0$, and the model is a proper Gaussian process, stationary in time but not in space: the one-step and marginal variances of a node depend on its location and, when the variance is concentrated in a few very smooth modes ($\kappa_1>1$), increase towards the boundary (Section~\ref{sec:forecast24}).
+
+\paragraph{Initial distribution} $\vec{U}_1$ follows the stationary distribution, $\vec{U}_1\sim N(\mathbf{0},\sigma_q^2\boldsymbol{Q}^{-1})$ with
+\begin{equation}\label{eq:Q}
+\boldsymbol{Q}=(\boldsymbol{I}-\tilde{\boldsymbol{\Phi}}^2)\tilde{\boldsymbol{\Lambda}}.
+\end{equation}
+Because $\tilde{\boldsymbol{\Phi}}$ and $\tilde{\boldsymbol{\Lambda}}$ commute (Proposition~\ref{prop:spectral}), $\boldsymbol{V}=\sigma_q^2\boldsymbol{Q}^{-1}$ satisfies $\boldsymbol{V}-\tilde{\boldsymbol{\Phi}}\boldsymbol{V}\tilde{\boldsymbol{\Phi}}^T=\sigma_q^2\tilde{\boldsymbol{\Lambda}}^{-1}$ and is the stationary covariance. Simultaneous diagonalisation follows from the Kronecker structure \eqref{eq:kron} for any symmetric one-dimensional adjacency (periodic, reflecting or free boundary); reflecting boundaries are used because the constant vector is an eigenvector (allowing the intrinsic field and the separate constant mode), opposite sides are not connected, and, unlike free boundaries (a sine basis), the field is not pulled towards zero at the boundary.
+
+\subsection{Exact spectral decomposition of the likelihood}\label{sec:spectral}
+
+\begin{lemma}\label{lem:basis}
+For $m\geq2$ the matrix $\boldsymbol{E}_m$ with entries
+\[
+(\boldsymbol{E}_m)_{ig}=c_g\cos\!\Big(\frac{\pi g\,(i-\tfrac12)}{m}\Big),\qquad i=1,\ldots,m,\quad g=0,\ldots,m-1,
+\]
+with $c_0=\sqrt{1/m}$ and $c_g=\sqrt{2/m}$ for $g\geq1$ (the DCT-II basis), is orthogonal and $\boldsymbol{S}_m=\boldsymbol{E}_m\,\mathrm{diag}(d_0,\ldots,d_{m-1})\,\boldsymbol{E}_m^T$ with $d_g=2\cos(\pi g/m)$.
+\end{lemma}
+
+The proof is in \ref{app:lem1}.
+
+We index the columns of $\boldsymbol{E}=\boldsymbol{E}_{m_1}\otimes\boldsymbol{E}_{m_2}$ by pairs $(g,h)$, $g=0,\ldots,m_1-1$, $h=0,\ldots,m_2-1$, and by $j=g\,m_2+h+1$; the constant mode $j_0$ corresponds to $(g,h)=(0,0)$.
+
+\begin{proposition}\label{prop:spectral}
+Here and below, $\tilde\lambda_j$ and $\phi_j$ denote the eigenvalues of $\tilde{\boldsymbol{\Lambda}}$ and $\tilde{\boldsymbol{\Phi}}$ in the final model \eqref{eq:starfinal} ($\lambda_0$ and $\phi_0$ for $j_0$, and the eigenvalue of $\boldsymbol{\Lambda}$ divided by $\kappa_1$ for $j\in\mathcal{B}_1$). Suppose $m_1,m_2\geq2$, $\sigma_q^2>0$, $\sigma_e^2\geq0$, $\min_j\tilde\lambda_j>0$ and $\max_j|\phi_j|<1$. Define $\tilde{\boldsymbol{y}}_t=\boldsymbol{E}^T(\boldsymbol{Y}_t-\boldsymbol{X}_t\boldsymbol{\beta})$ with $j$th component $\tilde y_{t,j}$. Then:
+\begin{enumerate}
+\item[(a)] $\tilde{\boldsymbol{\Lambda}}=\boldsymbol{E}\,\mathrm{diag}(\tilde\lambda_j)\,\boldsymbol{E}^T$, $\tilde{\boldsymbol{\Phi}}=\boldsymbol{E}\,\mathrm{diag}(\phi_j)\,\boldsymbol{E}^T$ and $\boldsymbol{Q}=\boldsymbol{E}\,\mathrm{diag}\big((1-\phi_j^2)\tilde\lambda_j\big)\,\boldsymbol{E}^T\succ0$.
+\item[(b)] The $N$ series $\{\tilde y_{t,j}\}_{t=1}^T$ are independent, each following the scalar state-space model
+\begin{equation}\label{eq:scalar_ssm}
+\tilde y_{t,j}=\tilde u_{t,j}+\tilde\varepsilon_{t,j},\qquad \tilde u_{t,j}=\phi_j\tilde u_{t-1,j}+\tilde\zeta_{t,j},
+\end{equation}
+with mutually independent $\tilde\varepsilon_{t,j}\sim N(0,\sigma_e^2)$, $\tilde\zeta_{t,j}\sim N(0,q_j)$, $q_j=\sigma_q^2/\tilde\lambda_j$, and $\tilde u_{1,j}\sim N\big(0,q_j/(1-\phi_j^2)\big)$.
+\item[(c)] The marginal log-likelihood (after integrating out $\vec{U}$) is
+\begin{equation}\label{eq:spec_loglik}
+\log p(\boldsymbol{Y}_{1:T}\mid\boldsymbol{\beta},\boldsymbol{\psi},\sigma_e^2,\sigma_q^2)=-\frac12\sum_{j=1}^N\sum_{t=1}^T\Big[\log(2\pi F_{t,j})+\frac{v_{t,j}^2}{F_{t,j}}\Big],
+\end{equation}
+where $v_{t,j}$ and $F_{t,j}$ come from the scalar Kalman recursion
+\begin{equation}\label{eq:kalman}
+\begin{aligned}
+&\hat u_{1,j}=0,\quad P_{1,j}=\frac{q_j}{1-\phi_j^2},\quad v_{t,j}=\tilde y_{t,j}-\hat u_{t,j},\\
+&F_{t,j}=P_{t,j}+\sigma_e^2,\quad K_{t,j}=P_{t,j}/F_{t,j},\\
+&\hat u_{t+1,j}=\phi_j\big(\hat u_{t,j}+K_{t,j}v_{t,j}\big),\qquad P_{t+1,j}=\phi_j^2P_{t,j}(1-K_{t,j})+q_j.
+\end{aligned}
+\end{equation}
+\item[(d)] With $\boldsymbol{E}_{m_1}$ and $\boldsymbol{E}_{m_2}$ precomputed, evaluating \eqref{eq:spec_loglik} for known $\boldsymbol{\beta}$ costs $O\big(TN(m_1+m_2)\big)$ time and $O(TN)$ memory; no $N\times N$ or $NT\times NT$ matrix is formed.
+\end{enumerate}
+\end{proposition}
+
+\noindent The proof is in \ref{app:prop1}.
+
+\begin{remark}
+(1) With a fast cosine transform the cost in (d) becomes $O(TN\log N)$; at our dimensions the difference is immaterial. (2) The decomposition into independent series requires a complete lattice (no missing nodes) and simultaneous diagonalisation. Reanalysis data satisfy this; scattered station data would require the auxiliary-lattice framework of \citet{Park2012} with $\sigma_e^2>0$ and additional steps not studied here. (3) Our implementation of \eqref{eq:spec_loglik} agreed with direct evaluation of the dense $NT$-dimensional Gaussian density on small lattices to a relative error below $10^{-8}$.
+\end{remark}
+
+\subsection{Sufficient statistics and a likelihood whose cost does not depend on \texorpdfstring{$T$}{T}}\label{sec:suffstat}
+The main burden in Proposition~\ref{prop:spectral} is that the cost of each likelihood evaluation grows with $T$. When $\sigma_e^2=0$ this dependence disappears. For mode $j$ and day $t$ let $\boldsymbol{a}_{t,j}=(\tilde y^{\circ}_{t,j},\tilde{\boldsymbol{x}}_{t,j}^T)^T\in\mathbb{R}^{1+p}$, where $\tilde y^{\circ}_{t,j}$ is the $j$th component of $\boldsymbol{E}^T\boldsymbol{Y}_t$ and $\tilde{\boldsymbol{x}}_{t,j}^T$ the $j$th row of $\boldsymbol{E}^T\boldsymbol{X}_t$; with $\boldsymbol{c}=(1,-\boldsymbol{\beta}^T)^T$, $\tilde y_{t,j}=\boldsymbol{c}^T\boldsymbol{a}_{t,j}$.
+
+\begin{proposition}\label{prop:suffstat}
+Under the assumptions of Proposition~\ref{prop:spectral} with $\sigma_e^2=0$, let
+\[
+\boldsymbol{G}_j=\sum_{t=1}^T\boldsymbol{a}_{t,j}\boldsymbol{a}_{t,j}^T,\qquad \boldsymbol{H}_j=\sum_{t=2}^T\boldsymbol{a}_{t,j}\boldsymbol{a}_{t-1,j}^T,
+\]
+\begin{equation}\label{eq:Qj}
+\begin{aligned}
+\boldsymbol{C}_j(\phi_j,q_j)=\frac1{q_j}\Big[&(1+\phi_j^2)\boldsymbol{G}_j-\phi_j^2\big(\boldsymbol{a}_{1,j}\boldsymbol{a}_{1,j}^T+\boldsymbol{a}_{T,j}\boldsymbol{a}_{T,j}^T\big)\\
+&-\phi_j\big(\boldsymbol{H}_j+\boldsymbol{H}_j^T\big)\Big].
+\end{aligned}
+\end{equation}
+Then
+\begin{equation}\label{eq:ss_loglik}
+\begin{aligned}
+\log p(\boldsymbol{Y}_{1:T}\mid\boldsymbol{\beta},\boldsymbol{\psi},\sigma_q^2)=-\frac12\Big[&NT\log2\pi+\sum_{j=1}^N\Big(\log\frac{q_j}{1-\phi_j^2}+(T-1)\log q_j\Big)\\
+&+\boldsymbol{c}^T\Big(\sum_{j=1}^N\boldsymbol{C}_j\Big)\boldsymbol{c}\Big].
+\end{aligned}
+\end{equation}
+The data enter the likelihood only through $\{\boldsymbol{G}_j,\ \boldsymbol{H}_j+\boldsymbol{H}_j^T,\ \boldsymbol{a}_{1,j},\ \boldsymbol{a}_{T,j}\}_{j=1}^N$. After one pass over the data at cost $O\big(TN[(m_1+m_2)p+p^2]\big)$, each evaluation of \eqref{eq:ss_loglik} costs $O(Np^2)$ time and memory, both independent of $T$.
+\end{proposition}
+
+\noindent The proof is in \ref{app:prop2}.
+
+\begin{remark}
+(1) The result is an exact rewriting, not an approximation, and for each mode it is the classical exact AR(1) likelihood \citep{Hamilton1994}; our implementation of \eqref{eq:ss_loglik} agreed with the Kalman recursion \eqref{eq:kalman} (with $\sigma_e^2=0$) to relative errors of $10^{-11}$ to $10^{-16}$. (2) With $\sigma_e^2>0$ the Kalman gain is time-varying and no such exact decomposition exists; $P_{t,j}$ converges quickly to its steady state, so a steady-state approximation is possible but not studied here. (3) If the innovation variance depends on the season, $\mathrm{Var}(\tilde\zeta_{t,j})=\gamma_{M(t)}q_j$ for calendar month $M(t)$, the same argument holds with separate statistics for each month and the likelihood remains independent of $T$. The process is then no longer stationary, and we used the conventional variance $\gamma_{M(1)}q_j/(1-\phi_j^2)$ for $\tilde u_{1,j}$; the likelihood is thus exact conditional on this initial distribution, not under the true marginal distribution of $\tilde u_{1,j}$.
+\end{remark}
+
+\subsection{Seasonal trend and scale-dependent coefficients}\label{sec:mean}
+\paragraph{Design matrix} The columns of $\boldsymbol{X}_t$ comprise an intercept, eight concurrent meteorological covariates (Section~\ref{sec:data}), two time-invariant covariates (elevation and land--sea mask) and a seasonal trend. The trend uses a periodic cubic B-spline basis with eight functions on the year fraction $(\text{day of year}-0.5)/n_y$, $n_y$ the number of days in that year, with one function dropped to avoid collinearity with the intercept ($s_1,\ldots,s_7$); interactions of these functions with the land--sea mask, elevation and latitude let the shape of the seasonal cycle vary in space. Covariates are standardised with the means and standard deviations of the training years.
+
+\paragraph{Scale-dependent coefficients} Since $2\boldsymbol{I}-\boldsymbol{S}_m$ is the graph Laplacian of a path with $m$ nodes, $w_j=(2-d_{1,g})+(2-d_{2,h})\in[0,8)$ is the eigenvalue of the graph Laplacian of the lattice with reflecting boundaries for mode $j$. We call $w_j$ the ``grid frequency'' or spectral roughness index of mode $j$: a measure in grid-index space, not a physical wavenumber. We define seven \emph{spectral bands}: the constant mode $\mathcal{B}_0=\{j_0\}$ ($w=0$), the large-scale band $\mathcal{B}_1=\{j:0<w_j<0.05\}$ and five sub-bands
+\[
+\mathcal{B}_{2,k}=\{j:\bar w_{k-1}\leq w_j<\bar w_k\},\qquad \bar w_k=0.05\times160^{k/5},\ k=0,\ldots,5,
+\]
+with boundaries equally spaced on the log scale at $0.05$, $0.138$, $0.381$, $1.05$, $2.90$ and $8$. On the $108\times83$ lattice of Section~\ref{sec:era5} these bands contain 1, 41, 69, 186, 540, 1864 and 6263 modes; the union of the five sub-bands is $\mathcal{B}_2$. The bands are defined in grid-index space, not by physical wavenumber: for a mode varying in one direction the boundary $w=0.05$ corresponds to a wavelength of about 28 grid steps (about 780\,km north--south), and $\mathcal{B}_1$ contains the smoothest non-constant patterns; the conversion of all boundaries to wavelengths and kilometres is approximate and is given in Section~S1 of the Supplementary Material. Because the boundaries are defined in grid steps, enlarging the region increases the number of modes per band while keeping the boundary wavelengths fixed. The boundary $w=0.05$ was chosen in preliminary analyses; the split of $\mathcal{B}_2$ into five sub-bands was made after observing within-$\mathcal{B}_2$ coefficient heterogeneity in a three-band analysis ($\mathcal{B}_0$, $\mathcal{B}_1$ and all of $\mathcal{B}_2$) and evaluating it on 2024 (Section~\ref{sec:coef}). With $\boldsymbol{P}_b=\boldsymbol{E}\,\mathrm{diag}(\mathbb{I}\{j\in\mathcal{B}_b\})\boldsymbol{E}^T$ for band $b$, the mean model is
+\begin{equation}\label{eq:band}
+\boldsymbol{\mu}_t=\sum_b\boldsymbol{P}_b\boldsymbol{X}_t\boldsymbol{\beta}_b\quad\Longleftrightarrow\quad\tilde\mu_{t,j}=\tilde{\boldsymbol{x}}_{t,j}^T\boldsymbol{\beta}_{b(j)},
+\end{equation}
+so the effect of each covariate is estimated separately in each band. Columns whose projection onto a band is zero or collinear with other columns of that band are dropped in that band: the intercept and the seasonal functions $s_k$ (constant in space) appear only in $\mathcal{B}_0$, and the seasonal interactions only in the other six bands. Since each mode belongs to one band, Proposition~\ref{prop:suffstat} holds band by band with $\boldsymbol{C}_j$ restricted to that band's columns.
+
+\paragraph{Mode-specific means} In addition, each mode $j\in\mathcal{B}_1\cup\mathcal{B}_2$ has a time-constant mean $m_j$: $\tilde y_{t,j}=\tilde{\boldsymbol{x}}_{t,j}^T\boldsymbol{\beta}_{b(j)}+m_j+\tilde u_{t,j}$. In node space $\boldsymbol{E}\boldsymbol{m}$ is an arbitrary constant level for each node (a node fixed effect in panel-data terms) and absorbs any time-invariant spatial pattern, including the effects of elevation and the land--sea mask; these two covariates are therefore dropped, leaving 16 coefficients in $\mathcal{B}_0$ and 29 in each of the other six bands (190 in total). For the constant mode $j_0$ the mean coincides with the intercept. With a flat (improper) prior on each $m_j$ the integral over $m_j$ is exact and analytical: with $r_t=\boldsymbol{c}^T\boldsymbol{a}_{t,j}$, the AR(1) quadratic form for $r_t-m_j$ is quadratic in $m_j$, with coefficient $A_j/q_j$ for $m_j^2$ and $-2\boldsymbol{b}_j^T\boldsymbol{c}/q_j$ for $m_j$, where
+\begin{equation}\label{eq:fe}
+\begin{aligned}
+A_j&=(1-\phi_j^2)+(T-1)(1-\phi_j)^2,\\
+\boldsymbol{b}_j&=(1-\phi_j)\Big[\phi_j(\boldsymbol{a}_{1,j}+\boldsymbol{a}_{T,j})+(1-\phi_j)\sum_{t=1}^T\boldsymbol{a}_{t,j}\Big].
+\end{aligned}
+\end{equation}
+In \eqref{eq:ss_loglik} it therefore suffices to replace $\boldsymbol{C}_j$ by $\boldsymbol{C}_j-\boldsymbol{b}_j\boldsymbol{b}_j^T/(A_jq_j)$ and add $\tfrac12\log(2\pi q_j/A_j)$ to the log-likelihood; the only new sufficient statistic is the time sum $\sum_t\boldsymbol{a}_{t,j}$, and the cost remains independent of $T$. The estimate of $m_j$ given the other parameters is $\boldsymbol{b}_j^T\boldsymbol{c}/A_j$.
+
+The derivation is in \ref{app:fe}; the conditional distribution of $m_j$ given the other parameters is $N(\boldsymbol{b}_j^T\boldsymbol{c}/A_j,\ q_j/A_j)$.
+
+This structure has three consequences. (1) If a column of $\boldsymbol{a}_{t,j}$ is constant in time, $\boldsymbol{C}_j-\boldsymbol{b}_j\boldsymbol{b}_j^T/(A_jq_j)$ annihilates that direction, so the effect of time-invariant covariates is not identifiable alongside $m_j$ (the logic of the within estimator); this is why the constant mode has no separate mean (it is perfectly collinear with the intercept in $\mathcal{B}_0$) and why elevation and the land--sea mask are dropped. (2) For $|\phi_j|<1$, $A_j>0$; as $\phi_j\to1$, $A_j\to0$ and the mean becomes unidentifiable, but the integrated likelihood does not become singular, because the sum of the two logarithmic terms, $-\tfrac12\log\frac{q_j}{1-\phi_j^2}+\tfrac12\log\frac{q_j}{A_j}=\tfrac12\log\frac{1-\phi_j^2}{A_j}=\tfrac12\log\frac{1+\phi_j}{(1+\phi_j)+(T-1)(1-\phi_j)}$, tends to zero. (3) Because the prior on $m_j$ is improper, the integrated (REML-type) likelihood is defined only up to a constant: it is valid for inference on $(\boldsymbol{\beta},\boldsymbol{\psi},\sigma_q^2)$, and the term $\tfrac12\log(2\pi q_j/A_j)$ is the correction that, in the simulation of Section~\ref{sec:sim}, removed the $O(1/T)$ bias of the autoregressive coefficient, but its value cannot be compared with the likelihood of a model with a different mean structure (no means, or fixed means).
+
+This structure is related to spectral adjustment \citep{Guan2023}, although their aim is inference on effects rather than forecasting: if the effect of a covariate is confounded with the latent field at large scales, estimating it separately in each band prevents this confounding from affecting the estimates at other scales.

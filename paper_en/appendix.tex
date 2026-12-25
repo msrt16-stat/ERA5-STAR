@@ -1,0 +1,119 @@
+\section{Proofs}\label{app:proof}
+
+\subsection{Proof of Lemma~\ref{lem:basis}}\label{app:lem1}
+\emph{Eigenvectors.} Let $v_i=\cos(\pi g(i-\tfrac12)/m)$ denote column $g$, and use the same definition for $i=0$ and $i=m+1$. By $\cos(x+y)+\cos(x-y)=2\cos x\cos y$, $v_{i-1}+v_{i+1}=2\cos(\pi g/m)\,v_i$ for every $i$. The boundary conditions hold automatically: $v_0=\cos(-\pi g/(2m))=v_1$ and $v_{m+1}=\cos(\pi g+\tfrac{\pi g}{2m})=(-1)^g\cos(\tfrac{\pi g}{2m})=\cos(\pi g-\tfrac{\pi g}{2m})=v_m$. Hence $(\boldsymbol{S}_m\boldsymbol{v})_i=v_{i-1}+v_{i+1}=d_gv_i$ for all $i=1,\ldots,m$.
+
+\emph{Orthogonality.} $\boldsymbol{S}_m$ is symmetric with distinct eigenvalues $d_0>d_1>\cdots>d_{m-1}$, so the eigenvectors are mutually orthogonal. For the norms, $\sum_{i=1}^m\cos^2(\pi g(i-\tfrac12)/m)=\tfrac m2+\tfrac12\sum_{i=1}^m\cos(2\pi g(i-\tfrac12)/m)$, and for $1\leq g\leq m-1$ the second sum is the real part of $\omega^{-1/2}\sum_{i=1}^m\omega^{i}=0$ with $\omega=\exp(2\pi\sqrt{-1}\,g/m)\neq1$ and $\omega^m=1$ (a geometric sum). The squared norm of column $g\geq1$ is thus $m/2$, that of column $0$ is $m$, and the constants $c_g$ normalise the columns.
+
+\subsection{Proof of Proposition~\ref{prop:spectral}}\label{app:prop1}
+(a) By Lemma~\ref{lem:basis} and the mixed-product property, $\boldsymbol{E}^T(\boldsymbol{A}\otimes\boldsymbol{B})\boldsymbol{E}=(\boldsymbol{E}_{m_1}^T\boldsymbol{A}\boldsymbol{E}_{m_1})\otimes(\boldsymbol{E}_{m_2}^T\boldsymbol{B}\boldsymbol{E}_{m_2})$ is diagonal for $\boldsymbol{A},\boldsymbol{B}\in\{\boldsymbol{I},\boldsymbol{S}\}$, with $j$th entries $1$, $d_{2,h}$, $d_{1,g}$ and $d_{1,g}d_{2,h}$ for $j=(g,h)$. Substituting in \eqref{eq:kron}, $\boldsymbol{\Lambda}$ and $\boldsymbol{\Phi}$ are diagonal in the basis $\boldsymbol{E}$ with entries \eqref{eq:eig}. Column $j_0$ equals $N^{-1/2}\mathbf{1}_N$, so $\tfrac1N\mathbf{1}\mathbf{1}^T=\boldsymbol{E}_{\cdot j_0}\boldsymbol{E}_{\cdot j_0}^T$, and the corrections in $\tilde{\boldsymbol{\Lambda}}$ and $\tilde{\boldsymbol{\Phi}}$ change only the corresponding diagonal entries. The claim for $\boldsymbol{Q}$ follows from \eqref{eq:Q} and the assumptions.
+
+(b) Premultiplying \eqref{eq:full} and \eqref{eq:starfinal} by $\boldsymbol{E}^T$ and writing $\tilde{\boldsymbol{u}}_t=\boldsymbol{E}^T\vec{U}_t$, $\tilde{\boldsymbol{\zeta}}_t=\boldsymbol{E}^T\vec{\boldsymbol{\zeta}}_t$ and $\tilde{\boldsymbol{\varepsilon}}_t=\boldsymbol{E}^T\boldsymbol{\varepsilon}_t$ gives $\tilde{\boldsymbol{y}}_t=\tilde{\boldsymbol{u}}_t+\tilde{\boldsymbol{\varepsilon}}_t$ and $\tilde{\boldsymbol{u}}_t=\mathrm{diag}(\phi_j)\tilde{\boldsymbol{u}}_{t-1}+\tilde{\boldsymbol{\zeta}}_t$. The vector $(\tilde{\boldsymbol{u}}_1,\tilde{\boldsymbol{\zeta}}_{2:T},\tilde{\boldsymbol{\varepsilon}}_{1:T})$ is the image of the Gaussian vector $(\vec{U}_1,\vec{\boldsymbol{\zeta}}_{2:T},\boldsymbol{\varepsilon}_{1:T})$, whose $2T$ blocks are mutually independent, under the block-diagonal orthogonal map $\boldsymbol{I}_{2T}\otimes\boldsymbol{E}^T$, which applies $\boldsymbol{E}^T$ to each block separately. It is therefore jointly Gaussian, its blocks remain mutually independent, and by (a) each block has diagonal covariance: $\mathrm{Var}(\tilde{\boldsymbol{\zeta}}_t)=\sigma_q^2\,\mathrm{diag}(1/\tilde\lambda_j)$, $\mathrm{Var}(\tilde{\boldsymbol{u}}_1)=\sigma_q^2\,\mathrm{diag}\big(1/[(1-\phi_j^2)\tilde\lambda_j]\big)$ and $\mathrm{Var}(\tilde{\boldsymbol{\varepsilon}}_t)=\sigma_e^2\boldsymbol{I}$. For jointly Gaussian vectors uncorrelatedness is equivalent to independence, and series $j$ depends only on the components with index $j$.
+
+(c) The map $\boldsymbol{Y}_{1:T}\mapsto\tilde{\boldsymbol{y}}_{1:T}$ is affine with orthogonal linear part $\boldsymbol{I}_T\otimes\boldsymbol{E}^T$ and unit Jacobian. By (b) the density factorises into $N$ scalar densities, and for any linear Gaussian state-space model the prediction error decomposition with the Kalman recursion \eqref{eq:kalman} is exact. Since $P_{1,j}>0$ and $P_{t,j}\geq q_j>0$ for $t\geq2$, $F_{t,j}>0$ even when $\sigma_e^2=0$.
+
+(d) Writing $\boldsymbol{Y}_t-\boldsymbol{X}_t\boldsymbol{\beta}$ as an $m_1\times m_2$ matrix $\boldsymbol{M}_t$, $\tilde{\boldsymbol{y}}_t=\mathrm{vec}_r(\boldsymbol{E}_{m_1}^T\boldsymbol{M}_t\boldsymbol{E}_{m_2})$ with $\mathrm{vec}_r$ row-wise vectorisation; these two products cost $O(N(m_1+m_2))$ and each step of \eqref{eq:kalman} costs $O(N)$ for all $j$.
+
+\subsection{Proof of Proposition~\ref{prop:suffstat}}\label{app:prop2}
+Drop the index $j$. With $\sigma_e^2=0$ in \eqref{eq:kalman}, $F_1=P_1=q/(1-\phi^2)>0$ and $K_1=1$. By induction, if $K_t=1$ then $P_{t+1}=\phi^2P_t(1-K_t)+q=q$ and $F_{t+1}=P_{t+1}=q>0$, so $K_{t+1}=1$; hence $K_t=1$ for all $t$ and $F_t=q$ for $t\geq2$. Consequently, for $t\geq2$, $\hat u_t=\phi(\hat u_{t-1}+v_{t-1})=\phi\tilde y_{t-1}$ and $v_t=\tilde y_t-\phi\tilde y_{t-1}$, with $v_1=\tilde y_1$. The assumptions $q>0$ and $|\phi|<1$ keep all logarithms and divisions defined; the constant mode, with $\tilde\lambda_{j_0}=\lambda_0>0$ and $|\phi_0|<1$, is covered without change. With $r_t=\tilde y_t=\boldsymbol{c}^T\boldsymbol{a}_t$ the inner sum in \eqref{eq:spec_loglik} is
+\[
+T\log2\pi+\log\frac q{1-\phi^2}+(T-1)\log q+\frac1q\Big[(1-\phi^2)r_1^2+\sum_{t=2}^T(r_t-\phi r_{t-1})^2\Big].
+\]
+Expanding,
+\[
+\sum_{t=2}^T(r_t-\phi r_{t-1})^2=\Big(\sum_{t=1}^Tr_t^2-r_1^2\Big)-2\phi\sum_{t=2}^Tr_tr_{t-1}+\phi^2\Big(\sum_{t=1}^Tr_t^2-r_T^2\Big),
+\]
+and adding $(1-\phi^2)r_1^2$ the bracket becomes $(1+\phi^2)\sum_tr_t^2-\phi^2(r_1^2+r_T^2)-2\phi\sum_{t\geq2}r_tr_{t-1}$. Now $\sum_tr_t^2=\boldsymbol{c}^T\boldsymbol{G}\boldsymbol{c}$, $r_1^2=\boldsymbol{c}^T\boldsymbol{a}_1\boldsymbol{a}_1^T\boldsymbol{c}$, $r_T^2=\boldsymbol{c}^T\boldsymbol{a}_T\boldsymbol{a}_T^T\boldsymbol{c}$ and $2\sum_{t\geq2}r_tr_{t-1}=\boldsymbol{c}^T(\boldsymbol{H}+\boldsymbol{H}^T)\boldsymbol{c}$, so the bracket equals $q\,\boldsymbol{c}^T\boldsymbol{C}\boldsymbol{c}$; summing over $j$ gives the result. Cost: transforming each day costs $O(N(m_1+m_2)(p+1))$ and updating $\boldsymbol{G}_j$ and $\boldsymbol{H}_j+\boldsymbol{H}_j^T$ for all modes $O(Np^2)$. Afterwards \eqref{eq:Qj} is, for each $j$, a linear combination of four $(1+p)\times(1+p)$ matrices with coefficients depending on $(\phi_j,q_j)$.
+
+\subsection{Integration over the mode means (Eq.~\eqref{eq:fe})}\label{app:fe}
+With $u_t=r_t-m_j$ and $t\geq2$, $u_t-\phi_ju_{t-1}=(r_t-\phi_jr_{t-1})-(1-\phi_j)m_j$. Hence in $(1-\phi_j^2)u_1^2+\sum_{t=2}^T(u_t-\phi_ju_{t-1})^2$ the coefficient of $m_j^2$ is $A_j$ and that of $-2m_j$ is
+\[
+\begin{aligned}
+&(1-\phi_j^2)r_1+(1-\phi_j)\sum_{t=2}^T(r_t-\phi_jr_{t-1})\\
+&\qquad=(1-\phi_j)\Big[\phi_j(r_1+r_T)+(1-\phi_j)\sum_{t=1}^Tr_t\Big]=\boldsymbol{b}_j^T\boldsymbol{c},
+\end{aligned}
+\]
+using $\sum_{t=2}^Tr_t=S-r_1$ and $\sum_{t=2}^Tr_{t-1}=S-r_T$ with $S=\sum_{t=1}^Tr_t$. With $B=\boldsymbol{b}_j^T\boldsymbol{c}$, the Gaussian integral $\int\exp\{-(A_jm^2-2Bm)/(2q_j)\}\,dm=\sqrt{2\pi q_j/A_j}\exp\{B^2/(2A_jq_j)\}$ and $\boldsymbol{C}_j$ in \eqref{eq:Qj}, which contains the factor $1/q_j$, give the result. The conditional distribution of $m_j$ given the other parameters is $N(\boldsymbol{b}_j^T\boldsymbol{c}/A_j,\ q_j/A_j)$. (We also verified this formula by numerical integration to machine precision on a small example.)
+
+\subsection{Proof of Theorem~\ref{thm:proper}}\label{app:thm}
+
+\begin{lemma}\label{lem:ar1}
+For $|\phi|<1$ and $\boldsymbol{u}\in\mathbb{R}^T$ with $\mathcal{Q}_\phi(\boldsymbol{u})=(1-\phi^2)u_1^2+\sum_{t=2}^T(u_t-\phi u_{t-1})^2$, we have $\mathcal{Q}_\phi(\boldsymbol{u})\geq(1-|\phi|)^2\|\boldsymbol{u}\|^2$.
+\end{lemma}
+\begin{proof}
+$\mathcal{Q}_\phi(\boldsymbol{u})=\boldsymbol{u}^T\boldsymbol{\Sigma}_\phi^{-1}\boldsymbol{u}$, where $\boldsymbol{\Sigma}_\phi$ is the covariance matrix of $T$ consecutive observations of a stationary AR(1) process with unit innovation variance, with entries $\phi^{|s-t|}/(1-\phi^2)$ \citep{Hamilton1994}. The spectral radius of a symmetric matrix does not exceed its maximum absolute row sum, so
+\[
+\begin{aligned}
+\lambda_{\max}(\boldsymbol{\Sigma}_\phi)&\leq\frac1{1-\phi^2}\Big(1+2\sum_{k=1}^{T-1}|\phi|^k\Big)\leq\frac1{1-\phi^2}\Big(1+2\sum_{k=1}^\infty|\phi|^k\Big)\\
+&=\frac1{1-\phi^2}\cdot\frac{1+|\phi|}{1-|\phi|}=\frac1{(1-|\phi|)^2},
+\end{aligned}
+\]
+and $\lambda_{\min}(\boldsymbol{\Sigma}_\phi^{-1})=1/\lambda_{\max}(\boldsymbol{\Sigma}_\phi)\geq(1-|\phi|)^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:proper}]
+\emph{Step 1 (separating $\sigma_q^2$ in the main model).} With $q_j=\sigma_q^2/\tilde\lambda_j$ and $Q_j^*=Q_j-\mathbb{I}\{j\neq j_0\}b_j^2/A_j$, \eqref{eq:mainlik} can be written
+\[
+p(\boldsymbol{r}\mid\boldsymbol{\theta})=C_0\,f(\boldsymbol{\vartheta})\,(\sigma_q^2)^{-(NT-N_m)/2}\exp\Big\{-\frac{c(\boldsymbol{\vartheta})}{2\sigma_q^2}\Big\},\qquad c(\boldsymbol{\vartheta})=\sum_j\tilde\lambda_jQ_j^*(\phi_j),
+\]
+\[
+f(\boldsymbol{\vartheta})=\prod_j\tilde\lambda_j^{T/2}(1-\phi_j^2)^{1/2}\prod_{j\neq j_0}\tilde\lambda_j^{-1/2}A_j^{-1/2},
+\]
+with constant $C_0=(2\pi)^{-(NT-N_m)/2}$. From the derivation of \eqref{eq:fe}, $Q_j^*(\phi)=\min_m\mathcal{Q}_\phi(\boldsymbol{r}_{\cdot,j}-m\mathbf{1}_T)$ for $j\neq j_0$ and $Q_{j_0}^*=Q_{j_0}=\mathcal{Q}_{\phi_0}(\boldsymbol{r}_{\cdot,j_0})$.
+
+\emph{Step 2 (integral over $\sigma_q^2$).} All integrands are non-negative, so the order of integration is free (Tonelli's theorem). For $c>0$ and $s=(NT-N_m-1)/2>0$,
+\[
+\int_0^\infty(\sigma_q^2)^{-1/2}(\sigma_q^2)^{-(NT-N_m)/2}e^{-c/(2\sigma_q^2)}\,d\sigma_q^2=\Gamma(s)\,(c/2)^{-s},
+\]
+so $\int p(\boldsymbol{r}\mid\boldsymbol{\theta})\pi(\boldsymbol{\theta})\,d\boldsymbol{\theta}=C_0\Gamma(s)2^s\int\pi(\boldsymbol{\vartheta})\,f(\boldsymbol{\vartheta})\,c(\boldsymbol{\vartheta})^{-s}\,d\boldsymbol{\vartheta}$.
+
+\emph{Step 3 (lower bound on $c$).} Since $\phi_j$ is a convex combination of $\tanh(\alpha_1),\ldots,\tanh(\alpha_4)$, $|\phi_j|\leq\tanh\|\boldsymbol{\alpha}\|_\infty$ and $1-|\phi_j|\geq2/(e^{2\|\boldsymbol{\alpha}\|_\infty}+1)\geq e^{-2\|\boldsymbol{\alpha}\|_\infty}$; the same holds for $\phi_0=\tanh\alpha_0$. By Lemma~\ref{lem:ar1},
+\[
+Q_j^*(\phi_j)\geq(1-|\phi_j|)^2\min_m\|\boldsymbol{r}_{\cdot,j}-m\mathbf{1}_T\|^2\geq e^{-4\|\boldsymbol{\alpha}\|_\infty}\delta,
+\]
+where
+\[
+\delta=\min\Big(\min_{j\neq j_0}\sum_t(r_{t,j}-\bar r_{\cdot,j})^2,\ \|\boldsymbol{r}_{\cdot,j_0}\|^2\Big),
+\]
+and $\delta>0$ by (D1). Hence, with $L(\boldsymbol{\vartheta})=\sum_j\tilde\lambda_j>0$, $c(\boldsymbol{\vartheta})\geq\delta\,e^{-4\|\boldsymbol{\alpha}\|_\infty}L(\boldsymbol{\vartheta})>0$. Here every $\tilde\lambda_j$ is positive and the $\lambda_j$ are bounded uniformly in $\boldsymbol{\eta}$: for $j\neq j_0$, $\lambda_j$ is the bilinear interpolation, with non-negative weights summing to one, of the four corner values at $(d_{1,g},d_{2,h})\in[-2,2]^2$; the intrinsic-field constraint fixes $\lambda(2,2)=0$, and the other three corners equal $4\,\mathrm{softmax}(0,\eta_1,\eta_2)\in(0,4)$. Since $d_g=2$ only for $g=0$, the point $(2,2)$ is attained only by the constant mode $j_0$, so every other mode gives positive weight to at least one non-zero corner, and $0<\lambda_j<4$; the constant mode enters only through $\lambda_0=e^{\log\lambda_0}>0$, and $\kappa_1>0$.
+
+\emph{Step 4 (upper bound on $f$).} For $|\phi|<1$, $(1-\phi^2)/A_j(\phi)=(1+\phi)/[(1+\phi)+(T-1)(1-\phi)]\leq1$ and $(1-\phi_0^2)^{1/2}\leq1$. With $e_{j_0}=T/2$, $e_j=(T-1)/2$ for $j\neq j_0$, $\sum_je_j=(NT-N_m)/2=s+\tfrac12$, and $\tilde\lambda_j\leq L$,
+\[
+f(\boldsymbol{\vartheta})\leq\prod_j\tilde\lambda_j^{e_j}\leq L(\boldsymbol{\vartheta})^{s+1/2}.
+\]
+
+\emph{Step 5 (integrability).} From Steps 3 and 4, $f\,c^{-s}\leq\delta^{-s}e^{4s\|\boldsymbol{\alpha}\|_\infty}L^{1/2}$. The three non-zero corners of $\lambda$ lie in $(0,4)$, so $0<\lambda_j\leq4$ for $j\neq j_0$ and
+\[
+L=\lambda_0+\sum_{j\in\mathcal{B}_1}\frac{\lambda_j}{\kappa_1}+\sum_{j\notin\mathcal{B}_0\cup\mathcal{B}_1}\lambda_j\leq\lambda_0+\frac{4|\mathcal{B}_1|}{\kappa_1}+4(N-1)\leq\lambda_0+4N+\frac{4N}{\kappa_1},
+\]
+so $L^{1/2}\leq\lambda_0^{1/2}+2\sqrt N\big(1+\kappa_1^{-1/2}\big)$. Using $\|\boldsymbol{\alpha}\|_\infty\leq\sum_k|\alpha_k|$ and the independence of the prior components, the integral of Step 2 is at most
+\[
+\delta^{-s}\prod_{k=0}^4\mathrm{E}\,e^{4s|\alpha_k|}\cdot\Big(\mathrm{E}\,e^{\frac12\log\lambda_0}+2\sqrt N\big(1+\mathrm{E}\,e^{-\frac12\log\kappa_1}\big)\Big),
+\]
+with expectations under the Gaussian priors. For $Z\sim N(0,v)$ and finite $a$, $\mathrm{E}\,e^{a|Z|}\leq2e^{a^2v/2}<\infty$; hence the integral is finite, which proves (a).
+
+\emph{Step 6 (one-stage model).} We do not use the closed form \eqref{eq:collapsed} of the integral over $\boldsymbol{\beta}$. Conditionally on $\boldsymbol{\beta}$, with $\boldsymbol{r}_{\cdot,j}(\boldsymbol{\beta})=\tilde{\boldsymbol{y}}_{\cdot,j}-\tilde{\boldsymbol{X}}_j\boldsymbol{\beta}_{b(j)}$, the likelihood is that of the main model with $\boldsymbol{r}(\boldsymbol{\beta})$ in place of $\boldsymbol{r}$, so integrating over $\boldsymbol{m}$ against its flat prior, taken as $\pi(\boldsymbol{m})\equiv1$ without loss of generality (any other constant only rescales $C_0$), gives the form of Step 1:
+\[
+\int p(\boldsymbol{Y}\mid\boldsymbol{\theta},\boldsymbol{\beta},\boldsymbol{m})\,\pi(\boldsymbol{m})\,d\boldsymbol{m}=C_0\,f(\boldsymbol{\vartheta})\,(\sigma_q^2)^{-(NT-N_m)/2}\exp\Big\{-\frac{c(\boldsymbol{\vartheta};\boldsymbol{\beta})}{2\sigma_q^2}\Big\},
+\]
+with
+\[
+c(\boldsymbol{\vartheta};\boldsymbol{\beta})=\sum_j\tilde\lambda_jQ_j^*(\phi_j;\boldsymbol{\beta}).
+\]
+By Lemma~\ref{lem:ar1} and the bound $1-|\phi_j|\geq e^{-2\|\boldsymbol{\alpha}\|_\infty}$ of Step 3, for every $j$ and every $\boldsymbol{\beta}$,
+\[
+Q_j^*(\phi_j;\boldsymbol{\beta})\geq e^{-4\|\boldsymbol{\alpha}\|_\infty}\min_m\big\|\boldsymbol{r}_{\cdot,j}(\boldsymbol{\beta})-m\,\mathbb{I}\{j\neq j_0\}\mathbf{1}_T\big\|^2\geq e^{-4\|\boldsymbol{\alpha}\|_\infty}\delta_X,
+\]
+\[
+\delta_X=\min_j\min_{\boldsymbol{z}\in\mathbb{R}^{p_{b(j)}},\,m\in\mathbb{R}}\big\|\tilde{\boldsymbol{y}}_{\cdot,j}-\tilde{\boldsymbol{X}}_j\boldsymbol{z}-m\,\mathbb{I}\{j\neq j_0\}\mathbf{1}_T\big\|^2,
+\]
+because $\boldsymbol{\beta}_{b(j)}$ is one possible value of $\boldsymbol{z}$. Multiplying by $\tilde\lambda_j$ and summing over $j$, $c(\boldsymbol{\vartheta};\boldsymbol{\beta})\geq e^{-4\|\boldsymbol{\alpha}\|_\infty}\delta_X\,L(\boldsymbol{\vartheta})$ for every $\boldsymbol{\beta}$, and $\delta_X>0$ by (D2). The right-hand side above is thus bounded uniformly in $\boldsymbol{\beta}$, and since $\pi(\boldsymbol{\beta})$ is a probability density,
+\[
+\begin{aligned}
+&\int\!\!\int p(\boldsymbol{Y}\mid\boldsymbol{\theta},\boldsymbol{\beta},\boldsymbol{m})\,\pi(\boldsymbol{m})\,\pi(\boldsymbol{\beta})\,d\boldsymbol{m}\,d\boldsymbol{\beta}\\
+&\qquad\leq C_0\,f(\boldsymbol{\vartheta})\,(\sigma_q^2)^{-(NT-N_m)/2}\exp\Big\{-\frac{e^{-4\|\boldsymbol{\alpha}\|_\infty}\delta_X\,L(\boldsymbol{\vartheta})}{2\sigma_q^2}\Big\}.
+\end{aligned}
+\]
+This is the bound of Steps 1--3 with $\delta_X$ in place of $\delta$; Steps 2, 4 and 5 hold unchanged, which proves (b).
+\end{proof}
+
